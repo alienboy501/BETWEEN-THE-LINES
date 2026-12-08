@@ -4,7 +4,7 @@ window.BETWEEN_THE_LINES_CONTENT = {
     edition: "A Christmas story",
     year: "2026",
   },
-  recipientName: "[Add recipient's name]",
+  recipientName: "Dinah",
   creatorName: "[Add creator's name]",
   opening: {
     recipientLine: "For {recipientName}",
@@ -48,7 +48,7 @@ window.BETWEEN_THE_LINES_CONTENT = {
       mainMessage: "[Write the Christmas message you want them to read]",
       appreciationParagraph: "[Name something specific you appreciate about them]",
       closingStatement: "[Choose a closing that sounds like you]",
-      closingSignature: "{creatorName}",
+      closingSignature: "",
     },
     signature: {
       number: "06",

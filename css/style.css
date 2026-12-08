@@ -1201,7 +1201,7 @@ h1 span {
 
 .letter-continue {
   display: inline-flex;
-  min-height: 40px;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
   gap: 12px;
@@ -1218,7 +1218,7 @@ h1 span {
 }
 
 .letter-return {
-  min-height: 40px;
+  min-height: 44px;
   padding: 10px 12px;
   border: 1px solid transparent;
   background: transparent;
@@ -1246,6 +1246,12 @@ h1 span {
   border-color: var(--gold);
   background: var(--gold);
   color: var(--midnight);
+}
+
+.letter-continue:disabled {
+  border-color: rgba(197, 164, 109, 0.24);
+  color: rgba(241, 233, 218, 0.48);
+  cursor: not-allowed;
 }
 
 .letter-continue:focus-visible {

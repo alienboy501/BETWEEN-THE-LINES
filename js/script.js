@@ -24,6 +24,13 @@ function getContentText(path, fallback, variables = {}) {
 }
 
 for (const element of document.querySelectorAll("[data-content-key]")) {
+  const configuredValue = findContentValue(element.dataset.contentKey);
+  if (element.hasAttribute("data-content-optional")) {
+    const hasContent = typeof configuredValue === "string" && configuredValue.trim();
+    element.hidden = !hasContent;
+    if (!hasContent) continue;
+  }
+
   element.textContent = getContentText(
     element.dataset.contentKey,
     element.dataset.contentFallback,
@@ -204,7 +211,7 @@ function resetLetter() {
   letterInvitation.removeAttribute("aria-hidden");
   letterPaper.hidden = true;
   letterPaper.scrollTop = 0;
-  letterContinue.disabled = false;
+  letterContinue.disabled = true;
 }
 
 function openSealedLetter() {
