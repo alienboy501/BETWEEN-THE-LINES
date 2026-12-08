@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101014">
+    <meta
+      name="description"
+      content="Between the Lines — a Christmas 2026 friendship experience."
+    >
+    <title>Between the Lines — Christmas 2026</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/letter-content.js" defer></script>
+    <script src="js/script.js" defer></script>
+  </head>
+  <body>
+    <main class="opening" id="opening">
+      <div class="atmosphere" aria-hidden="true">
+        <div class="distant-lights"></div>
+        <div class="snow snow--near"></div>
+        <div class="snow snow--far"></div>
+        <div class="horizon"></div>
+      </div>
+
+      <header class="masthead">
+        <a class="wordmark" href="#opening" aria-label="Between the Lines, home">
+          <span class="wordmark__rule"></span>
+          <span>BTL</span>
+        </a>
+        <p class="edition">A Christmas story <span>·</span> 2026</p>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> For the ones who feel like home</p>
+        <h1 id="page-title">BETWEEN<br><span>THE LINES</span></h1>
+        <p class="tagline">Some friendships make the<br class="mobile-break"> coldest nights warmer.</p>
+        <p class="intro">Somewhere, the last snow of the year is falling.<br class="desktop-break"> There’s a little something waiting for you inside.</p>
+        <button class="enter-button" type="button" aria-describedby="arrival-status">
+          <span class="enter-button__text">Enter</span>
+          <span class="enter-button__arrow" aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <p class="footnote">A small thing, for someone important.</p>
+      <p class="arrival-note" aria-hidden="true">You made it.</p>
+      <p class="sr-only" id="arrival-status" role="status" aria-live="polite"></p>
+
+      <section class="chapter chapter--little-things" id="little-things" aria-labelledby="chapter-title" hidden>
+        <header class="chapter-header">
+          <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
+          <p class="chapter-marker"><span id="chapter-number">02</span> <span>—</span> <span id="chapter-name">The Little Things</span></p>
+        </header>
+
+        <div class="chapter-layout">
+          <div class="chapter-copy">
+            <p class="chapter-eyebrow">A closer look</p>
+            <h2 id="chapter-title" tabindex="-1">The smallest things tend to keep the longest stories.</h2>
+            <p class="chapter-intro">Beyond the frost, a quiet room keeps its own kind of company. Take a moment to look around.</p>
+            <p class="chapter-instruction">The envelope and music box are waiting to be opened.</p>
+          </div>
+
+          <div class="room-scene" role="group" aria-label="A little Christmas room. Explore the envelope or music box.">
+            <div class="room-window" aria-hidden="true">
+              <span class="room-window__snow"></span>
+              <span class="room-window__glow"></span>
+            </div>
+            <div class="room-tree" aria-hidden="true">
+              <svg viewBox="0 0 200 300">
+                <path class="tree-star" d="m100 3 6 13 14 1-10 9 3 14-13-7-13 7 3-14-10-9 14-1z" />
+                <path d="M100 31 54 93h92zM100 67 34 158h132zM100 111 15 229h170z" fill="#183d32" />
+                <path d="M92 218h16v48H92z" fill="#50352b" />
+                <circle class="tree-light" cx="98" cy="89" r="3" />
+                <circle class="tree-light" cx="71" cy="143" r="3" />
+                <circle class="tree-light" cx="126" cy="154" r="3" />
+                <circle class="tree-light" cx="98" cy="194" r="3" />
+                <circle class="tree-light" cx="146" cy="205" r="3" />
+                <circle class="tree-light" cx="48" cy="204" r="3" />
+              </svg>
+            </div>
+            <div class="room-fireplace" aria-hidden="true">
+              <span class="room-fireplace__mantel"></span>
+              <span class="room-fireplace__opening">
+                <svg viewBox="0 0 100 100">
+                  <path d="M50 91C23 91 23 69 37 51c-1 13 8 15 9 2 2-17 20-25 16-43 24 24 12 38 24 53 13 17 1 28-36 28Z" />
+                  <path d="M51 88c-14 0-14-12-5-22 0 8 5 8 6 0 1-9 9-14 8-21 13 14 3 21 9 30 5 8-1 13-18 13Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="writing-desk" aria-hidden="true"></div>
+            <button class="room-object room-object--envelope" type="button" data-object="envelope" aria-expanded="false" aria-controls="christmas-letter" aria-label="Read the Christmas letter">
+              <svg viewBox="0 0 100 72" aria-hidden="true">
+                <path d="M8 12h84v52H8zM9 14l41 31 41-31M9 62l29-24m53 24L62 38" />
+              </svg>
+              <span>Envelope</span>
+            </button>
+            <button class="room-object room-object--music-box" type="button" data-object="music-box" aria-haspopup="dialog" aria-expanded="false" aria-controls="object-reveal" aria-label="Open the music box">
+              <svg viewBox="0 0 100 82" aria-hidden="true">
+                <path d="M13 32h74v41H13zM13 32l13-18h48l13 18M26 14l10 18m38-18L64 32" />
+                <path d="M27 73V61a23 23 0 0 1 46 0v12M50 39v9m-4-4h8" />
+                <circle cx="50" cy="59" r="7" />
+              </svg>
+              <span>Music box</span>
+            </button>
+          </div>
+        </div>
+        <p class="chapter-placeholder-note">Personal details are placeholders until you make them yours.</p>
+      </section>
+
+      <section class="chapter chapter--letter" id="christmas-letter" aria-labelledby="letter-chapter-title" hidden>
+        <header class="chapter-header">
+          <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
+          <p class="chapter-marker"><span id="letter-chapter-number">05</span> <span>—</span> <span id="letter-chapter-name">Christmas Letter</span></p>
+        </header>
+
+        <h2 class="sr-only" id="letter-chapter-title">The Christmas Letter</h2>
+
+        <div class="letter-journey" id="letter-journey">
+          <p class="letter-invitation">Some words deserve a little ceremony.</p>
+          <button class="sealed-envelope" type="button" aria-expanded="false" aria-controls="christmas-letter-paper" aria-label="Open the sealed Christmas letter">
+            <span class="sealed-envelope__body" aria-hidden="true"></span>
+            <span class="sealed-envelope__flap" aria-hidden="true"></span>
+            <span class="sealed-envelope__wax" aria-hidden="true">✶</span>
+            <span class="sealed-envelope__instruction">Press the seal to open</span>
+          </button>
+
+          <article class="letter-paper" id="christmas-letter-paper" aria-labelledby="letter-page-title" hidden tabindex="-1">
+            <span class="letter-paper__sprig" aria-hidden="true">✦</span>
+            <p class="letter-paper__edition">Christmas · 2026</p>
+            <h3 class="sr-only" id="letter-page-title">A Christmas letter</h3>
+            <p class="letter-greeting" data-letter-field="greeting"></p>
+            <p class="letter-main-message" data-letter-field="mainMessage"></p>
+            <p class="letter-appreciation" data-letter-field="appreciationParagraph"></p>
+            <p class="letter-closing" data-letter-field="closingStatement"></p>
+            <p class="letter-signature" data-letter-field="signaturePlaceholder"></p>
+          </article>
+        </div>
+
+        <footer class="letter-footer">
+          <p class="letter-placeholder-note">Bracketed lines are yours to make personal.</p>
+          <button class="letter-continue" type="button">
+            Continue exploring <span aria-hidden="true">↗</span>
+          </button>
+        </footer>
+      </section>
+
+      <dialog class="object-reveal" id="object-reveal" aria-labelledby="reveal-title" aria-describedby="reveal-message">
+        <div class="object-reveal__content">
+          <p class="object-reveal__eyebrow" id="reveal-object"></p>
+          <h2 id="reveal-title"></h2>
+          <p class="object-reveal__message" id="reveal-message"></p>
+          <p class="object-reveal__placeholder">Replace the bracketed line with your own words.</p>
+          <button class="object-reveal__return" type="button" autofocus>Return to the room</button>
+        </div>
+      </dialog>
+
+      <span class="frame frame--top" aria-hidden="true"></span>
+      <span class="frame frame--bottom" aria-hidden="true"></span>
+    </main>
+  </body>
+</html>
