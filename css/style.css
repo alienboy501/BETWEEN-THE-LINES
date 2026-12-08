@@ -328,7 +328,7 @@ h1 span {
   position: relative;
   z-index: 1;
   margin: 0;
-  color: rgba(241, 233, 218, 0.4);
+  color: rgba(241, 233, 218, 0.55);
   font-family: var(--serif);
   font-size: 12px;
   font-style: italic;
@@ -456,6 +456,18 @@ h1 span {
   transform: translateY(12px);
 }
 
+.opening.is-signature-transitioning .chapter--letter {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition: opacity 1100ms ease, transform 1100ms ease;
+}
+
+.opening.is-signature-transitioning .atmosphere {
+  opacity: 0.22;
+  transition: opacity 1200ms ease;
+}
+
 .chapter-header {
   display: flex;
   align-items: center;
@@ -512,7 +524,6 @@ h1 span {
   text-transform: uppercase;
 }
 
-.chapter-title,
 .chapter-copy h2 {
   margin: 0;
   color: var(--ivory);
@@ -781,8 +792,7 @@ h1 span {
 }
 
 .room-object:hover,
-.room-object:focus-visible,
-.room-object[aria-pressed="true"] {
+.room-object:focus-visible {
   color: var(--ivory);
   filter: drop-shadow(0 0 11px rgba(197, 164, 109, 0.55));
 }
@@ -803,10 +813,6 @@ h1 span {
   transform: translateY(-5px) rotate(-3deg);
 }
 
-.room-object--envelope[aria-pressed="true"] svg {
-  filter: drop-shadow(0 0 6px rgba(197, 164, 109, 0.42));
-}
-
 .room-object--music-box {
   right: 8%;
   bottom: 14%;
@@ -816,10 +822,6 @@ h1 span {
 .room-object--music-box:hover,
 .room-object--music-box:focus-visible {
   transform: translateY(-5px) rotate(0);
-}
-
-.room-object--music-box[aria-pressed="true"] svg {
-  filter: drop-shadow(0 0 7px rgba(197, 164, 109, 0.55));
 }
 
 .object-reveal {
@@ -863,8 +865,15 @@ h1 span {
   line-height: 1.16;
 }
 
+.object-reveal__description {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
 .object-reveal__message {
-  margin: 23px 0 0;
+  margin: 18px 0 0;
   color: var(--ivory);
   font-family: var(--serif);
   font-size: clamp(17px, 4vw, 21px);
@@ -1099,14 +1108,18 @@ h1 span {
 
 .letter-paper__edition {
   margin: 0 0 28px;
-  color: #816a50;
+  color: #70583f;
   font-size: 8px;
   letter-spacing: 0.22em;
   text-align: center;
   text-transform: uppercase;
 }
 
-.letter-paper [data-letter-field] {
+.letter-paper .letter-greeting,
+.letter-paper .letter-main-message,
+.letter-paper .letter-appreciation,
+.letter-paper .letter-closing,
+.letter-paper .letter-signature {
   animation: letter-line-arrive 550ms ease both;
   color: #392c23;
   line-height: 1.7;
@@ -1172,10 +1185,17 @@ h1 span {
   margin: 0 auto;
 }
 
+.letter-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
 .letter-placeholder-note {
   margin: 0;
-  color: rgba(241, 233, 218, 0.4);
-  font-size: 8px;
+  color: var(--muted);
+  font-size: 9px;
   letter-spacing: 0.09em;
 }
 
@@ -1197,6 +1217,30 @@ h1 span {
   transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
 }
 
+.letter-return {
+  min-height: 40px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 220ms ease, border-color 220ms ease;
+}
+
+.letter-return:hover,
+.letter-return:focus-visible {
+  border-color: rgba(197, 164, 109, 0.42);
+  color: var(--ivory);
+}
+
+.letter-return:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
 .letter-continue:hover,
 .letter-continue:focus-visible {
   border-color: var(--gold);
@@ -1209,10 +1253,194 @@ h1 span {
   outline-offset: 4px;
 }
 
+.signature-scene {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 36px clamp(22px, 6vw, 72px) 25px;
+  overflow: auto;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 52%, rgba(35, 29, 24, 0.22), transparent 58%),
+    #101014;
+  opacity: 0;
+  transition: opacity 1150ms ease;
+}
+
+.opening.is-signature-active .signature-scene {
+  opacity: 1;
+}
+
+.opening.is-signature-active .atmosphere {
+  opacity: 0;
+  transition: opacity 1200ms ease;
+}
+
+.opening.is-signature-active .snow,
+.opening.is-signature-active .distant-lights {
+  animation-play-state: paused;
+}
+
+.opening.is-letter-active .tree-light,
+.opening.is-letter-active .room-fireplace__opening svg,
+.opening.is-signature-transitioning .tree-light,
+.opening.is-signature-transitioning .room-fireplace__opening svg,
+.opening.is-signature-active .tree-light,
+.opening.is-signature-active .room-fireplace__opening svg {
+  animation-play-state: paused;
+}
+
+.signature-light {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(197, 164, 109, 0.14), transparent 25%),
+    radial-gradient(ellipse at 50% 50%, rgba(197, 164, 109, 0.07), transparent 53%);
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 2400ms ease, transform 3200ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.opening.is-signature-active .signature-light {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.signature-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+.signature-stage {
+  display: flex;
+  width: min(100%, 900px);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vh, 46px);
+  margin: 0 auto;
+  padding: 36px 0;
+  text-align: center;
+}
+
+.signature-intro,
+.signature-credit,
+.signature-appreciation,
+.signature-closing,
+.signature-endcap {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1100ms ease, transform 1100ms cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+
+.signature-intro.is-visible,
+.signature-credit.is-visible,
+.signature-appreciation.is-visible,
+.signature-closing.is-visible,
+.signature-endcap.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.signature-intro {
+  max-width: 700px;
+  margin: 0;
+  color: #dec99e;
+  font-family: var(--serif);
+  font-size: clamp(19px, 4vw, 27px);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.signature-intro:focus {
+  outline: none;
+}
+
+.signature-credit {
+  display: grid;
+  gap: 13px;
+  justify-items: center;
+}
+
+.signature-byline {
+  margin: 0;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+}
+
+.signature-name {
+  max-width: 100%;
+  margin: 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(39px, 9vw, 88px);
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 42px rgba(197, 164, 109, 0.2);
+}
+
+.signature-appreciation {
+  max-width: 620px;
+  margin: 0;
+  color: rgba(241, 233, 218, 0.84);
+  font-family: var(--serif);
+  font-size: clamp(16px, 3.4vw, 21px);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.signature-closing {
+  margin: -20px 0 0;
+  color: var(--gold);
+  font-family: "Segoe Print", "Bradley Hand", "Apple Chancery", cursive;
+  font-size: clamp(17px, 3.8vw, 22px);
+}
+
+.signature-endcap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(197, 164, 109, 0.17);
+  text-align: center;
+}
+
+.signature-endcap__title,
+.signature-endcap__edition {
+  margin: 0;
+  color: rgba(241, 233, 218, 0.56);
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.signature-endcap__title {
+  color: var(--gold);
+}
+
+.signature-endcap__edition span {
+  padding: 0 5px;
+  color: var(--gold);
+}
+
 .chapter-placeholder-note {
   margin: 7px 0 0;
-  color: rgba(241, 233, 218, 0.35);
-  font-size: 8px;
+  color: var(--muted);
+  font-size: 9px;
   letter-spacing: 0.08em;
   text-align: right;
 }
@@ -1421,6 +1649,29 @@ h1 span {
     justify-content: center;
     gap: 8px;
     padding-top: 8px;
+  }
+
+  .letter-actions {
+    width: 100%;
+    flex-direction: column-reverse;
+    gap: 3px;
+  }
+
+  .letter-continue {
+    width: min(100%, 300px);
+  }
+
+  .signature-scene {
+    padding: 25px 24px 18px;
+  }
+
+  .signature-stage {
+    gap: 26px;
+    padding: 25px 0;
+  }
+
+  .signature-endcap {
+    padding-top: 13px;
   }
 }
 

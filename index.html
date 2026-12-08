@@ -10,7 +10,7 @@
     >
     <title>Between the Lines — Christmas 2026</title>
     <link rel="stylesheet" href="css/style.css">
-    <script src="js/letter-content.js" defer></script>
+    <script src="js/content.js" defer></script>
     <script src="js/script.js" defer></script>
   </head>
   <body>
@@ -23,43 +23,43 @@
       </div>
 
       <header class="masthead">
-        <a class="wordmark" href="#opening" aria-label="Between the Lines, home">
+        <a class="wordmark" href="#opening" aria-label="Between the Lines, home" data-content-aria-label="ui.homeLabel">
           <span class="wordmark__rule"></span>
           <span>BTL</span>
         </a>
-        <p class="edition">A Christmas story <span>·</span> 2026</p>
+        <p class="edition"><span data-content-key="site.edition" data-content-fallback="A Christmas story">A Christmas story</span> <span>·</span> <span data-content-key="site.year" data-content-fallback="2026">2026</span></p>
       </header>
 
       <section class="hero" aria-labelledby="page-title">
-        <p class="eyebrow"><span></span> For the ones who feel like home</p>
+        <p class="eyebrow"><span></span> <span data-content-key="opening.recipientLine" data-content-fallback="For {recipientName}">For the ones who feel like home</span></p>
         <h1 id="page-title">BETWEEN<br><span>THE LINES</span></h1>
-        <p class="tagline">Some friendships make the<br class="mobile-break"> coldest nights warmer.</p>
-        <p class="intro">Somewhere, the last snow of the year is falling.<br class="desktop-break"> There’s a little something waiting for you inside.</p>
+        <p class="tagline"><span data-content-key="opening.taglineLead" data-content-fallback="Some friendships make the">Some friendships make the</span><br class="mobile-break"> <span data-content-key="opening.taglineEnd" data-content-fallback="coldest nights warmer.">coldest nights warmer.</span></p>
+        <p class="intro"><span data-content-key="opening.messageLead" data-content-fallback="[Add an opening message in js/content.js]">Somewhere, the last snow of the year is falling.</span><br class="desktop-break"> <span data-content-key="opening.messageFollowup" data-content-fallback="[Add an opening message in js/content.js]">There’s a little something waiting for you inside.</span></p>
         <button class="enter-button" type="button" aria-describedby="arrival-status">
-          <span class="enter-button__text">Enter</span>
+          <span class="enter-button__text" data-content-key="ui.enter" data-content-fallback="Enter">Enter</span>
           <span class="enter-button__arrow" aria-hidden="true">↗</span>
         </button>
       </section>
 
-      <p class="footnote">A small thing, for someone important.</p>
-      <p class="arrival-note" aria-hidden="true">You made it.</p>
+      <p class="footnote" data-content-key="opening.footnote" data-content-fallback="[Add an opening footnote in js/content.js]">A small thing, for someone important.</p>
+      <p class="arrival-note" aria-hidden="true" data-content-key="opening.arrivalNote" data-content-fallback="You made it.">You made it.</p>
       <p class="sr-only" id="arrival-status" role="status" aria-live="polite"></p>
 
       <section class="chapter chapter--little-things" id="little-things" aria-labelledby="chapter-title" hidden>
         <header class="chapter-header">
           <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
-          <p class="chapter-marker"><span id="chapter-number">02</span> <span>—</span> <span id="chapter-name">The Little Things</span></p>
+          <p class="chapter-marker"><span id="chapter-number" data-content-key="chapters.littleThings.number" data-content-fallback="02">02</span> <span>—</span> <span id="chapter-name" data-content-key="chapters.littleThings.title" data-content-fallback="The Little Things">The Little Things</span></p>
         </header>
 
         <div class="chapter-layout">
           <div class="chapter-copy">
-            <p class="chapter-eyebrow">A closer look</p>
-            <h2 id="chapter-title" tabindex="-1">The smallest things tend to keep the longest stories.</h2>
-            <p class="chapter-intro">Beyond the frost, a quiet room keeps its own kind of company. Take a moment to look around.</p>
-            <p class="chapter-instruction">The envelope and music box are waiting to be opened.</p>
+            <p class="chapter-eyebrow" data-content-key="chapters.littleThings.eyebrow" data-content-fallback="A closer look">A closer look</p>
+            <h2 id="chapter-title" tabindex="-1" data-content-key="chapters.littleThings.heading" data-content-fallback="[Add a chapter heading in js/content.js]">The smallest things tend to keep the longest stories.</h2>
+            <p class="chapter-intro" data-content-key="chapters.littleThings.introduction" data-content-fallback="[Add an introduction in js/content.js]">Beyond the frost, a quiet room keeps its own kind of company. Take a moment to look around.</p>
+            <p class="chapter-instruction" data-content-key="chapters.littleThings.instruction" data-content-fallback="[Add an instruction in js/content.js]">The envelope and music box are waiting to be opened.</p>
           </div>
 
-          <div class="room-scene" role="group" aria-label="A little Christmas room. Explore the envelope or music box.">
+          <div class="room-scene" role="group" aria-label="A little Christmas room. Explore the envelope or music box." data-content-aria-label="chapters.littleThings.sceneLabel">
             <div class="room-window" aria-hidden="true">
               <span class="room-window__snow"></span>
               <span class="room-window__glow"></span>
@@ -87,69 +87,96 @@
               </span>
             </div>
             <div class="writing-desk" aria-hidden="true"></div>
-            <button class="room-object room-object--envelope" type="button" data-object="envelope" aria-expanded="false" aria-controls="christmas-letter" aria-label="Read the Christmas letter">
+            <button class="room-object room-object--envelope" type="button" data-object="envelope" aria-expanded="false" aria-controls="christmas-letter" aria-label="Read the Christmas letter" data-content-aria-label="interactiveObjects.envelope.accessibleLabel">
               <svg viewBox="0 0 100 72" aria-hidden="true">
                 <path d="M8 12h84v52H8zM9 14l41 31 41-31M9 62l29-24m53 24L62 38" />
               </svg>
-              <span>Envelope</span>
+              <span data-content-key="interactiveObjects.envelope.label" data-content-fallback="Envelope">Envelope</span>
             </button>
-            <button class="room-object room-object--music-box" type="button" data-object="music-box" aria-haspopup="dialog" aria-expanded="false" aria-controls="object-reveal" aria-label="Open the music box">
+            <button class="room-object room-object--music-box" type="button" data-object="music-box" aria-haspopup="dialog" aria-expanded="false" aria-controls="object-reveal" aria-label="Open the music box" data-content-aria-label="interactiveObjects.musicBox.accessibleLabel">
               <svg viewBox="0 0 100 82" aria-hidden="true">
                 <path d="M13 32h74v41H13zM13 32l13-18h48l13 18M26 14l10 18m38-18L64 32" />
                 <path d="M27 73V61a23 23 0 0 1 46 0v12M50 39v9m-4-4h8" />
                 <circle cx="50" cy="59" r="7" />
               </svg>
-              <span>Music box</span>
+              <span data-content-key="interactiveObjects.musicBox.label" data-content-fallback="Music box">Music box</span>
             </button>
           </div>
         </div>
-        <p class="chapter-placeholder-note">Personal details are placeholders until you make them yours.</p>
+        <p class="chapter-placeholder-note" data-content-key="chapters.littleThings.placeholderNote" data-content-fallback="Personal details are placeholders until you make them yours.">Personal details are placeholders until you make them yours.</p>
       </section>
 
       <section class="chapter chapter--letter" id="christmas-letter" aria-labelledby="letter-chapter-title" hidden>
         <header class="chapter-header">
           <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
-          <p class="chapter-marker"><span id="letter-chapter-number">05</span> <span>—</span> <span id="letter-chapter-name">Christmas Letter</span></p>
+          <p class="chapter-marker"><span id="letter-chapter-number" data-content-key="chapters.christmasLetter.number" data-content-fallback="05">05</span> <span>—</span> <span id="letter-chapter-name" data-content-key="chapters.christmasLetter.title" data-content-fallback="The Christmas Letter">Christmas Letter</span></p>
         </header>
 
-        <h2 class="sr-only" id="letter-chapter-title">The Christmas Letter</h2>
+        <h2 class="sr-only" id="letter-chapter-title" data-content-key="chapters.christmasLetter.screenTitle" data-content-fallback="The Christmas Letter">The Christmas Letter</h2>
 
         <div class="letter-journey" id="letter-journey">
-          <p class="letter-invitation">Some words deserve a little ceremony.</p>
-          <button class="sealed-envelope" type="button" aria-expanded="false" aria-controls="christmas-letter-paper" aria-label="Open the sealed Christmas letter">
+          <p class="letter-invitation" data-content-key="chapters.christmasLetter.invitation" data-content-fallback="[Add a letter invitation in js/content.js]">Some words deserve a little ceremony.</p>
+          <button class="sealed-envelope" type="button" aria-expanded="false" aria-controls="christmas-letter-paper" aria-label="Open the sealed Christmas letter" data-content-aria-label="ui.openSeal">
             <span class="sealed-envelope__body" aria-hidden="true"></span>
             <span class="sealed-envelope__flap" aria-hidden="true"></span>
             <span class="sealed-envelope__wax" aria-hidden="true">✶</span>
-            <span class="sealed-envelope__instruction">Press the seal to open</span>
+            <span class="sealed-envelope__instruction" data-content-key="ui.sealInstruction" data-content-fallback="Press the seal to open">Press the seal to open</span>
           </button>
 
           <article class="letter-paper" id="christmas-letter-paper" aria-labelledby="letter-page-title" hidden tabindex="-1">
             <span class="letter-paper__sprig" aria-hidden="true">✦</span>
-            <p class="letter-paper__edition">Christmas · 2026</p>
-            <h3 class="sr-only" id="letter-page-title">A Christmas letter</h3>
-            <p class="letter-greeting" data-letter-field="greeting"></p>
-            <p class="letter-main-message" data-letter-field="mainMessage"></p>
-            <p class="letter-appreciation" data-letter-field="appreciationParagraph"></p>
-            <p class="letter-closing" data-letter-field="closingStatement"></p>
-            <p class="letter-signature" data-letter-field="signaturePlaceholder"></p>
+            <p class="letter-paper__edition" data-content-key="chapters.christmasLetter.edition" data-content-fallback="Christmas · 2026">Christmas · 2026</p>
+            <h3 class="sr-only" id="letter-page-title" data-content-key="chapters.christmasLetter.screenTitle" data-content-fallback="The Christmas Letter">A Christmas letter</h3>
+            <p class="letter-greeting" data-content-key="chapters.christmasLetter.greeting" data-content-fallback="[Add a personal greeting]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.mainMessage" data-content-fallback="[Add the main message in js/content.js]"></p>
+            <p class="letter-appreciation" data-content-key="chapters.christmasLetter.appreciationParagraph" data-content-fallback="[Add an appreciation paragraph in js/content.js]"></p>
+            <p class="letter-closing" data-content-key="chapters.christmasLetter.closingStatement" data-content-fallback="[Add a closing statement in js/content.js]"></p>
+            <p class="letter-signature" data-content-key="chapters.christmasLetter.closingSignature" data-content-fallback="{creatorName}"></p>
           </article>
         </div>
 
         <footer class="letter-footer">
-          <p class="letter-placeholder-note">Bracketed lines are yours to make personal.</p>
-          <button class="letter-continue" type="button">
-            Continue exploring <span aria-hidden="true">↗</span>
-          </button>
+          <p class="letter-placeholder-note" data-content-key="chapters.christmasLetter.placeholderNote" data-content-fallback="Bracketed lines are yours to make personal.">Bracketed lines are yours to make personal.</p>
+          <div class="letter-actions">
+            <button class="letter-return" type="button" data-content-key="ui.letterReturn" data-content-fallback="Back to the room">Back to the room</button>
+            <button class="letter-continue" type="button" aria-controls="signature">
+              <span data-content-key="ui.letterContinue" data-content-fallback="Continue to The Signature">Continue to The Signature</span> <span aria-hidden="true">↗</span>
+            </button>
+          </div>
         </footer>
       </section>
 
-      <dialog class="object-reveal" id="object-reveal" aria-labelledby="reveal-title" aria-describedby="reveal-message">
+      <section class="signature-scene" id="signature" aria-labelledby="signature-title" hidden inert>
+        <div class="signature-light" aria-hidden="true"></div>
+        <header class="signature-header">
+          <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
+          <p class="chapter-marker"><span id="signature-chapter-number" data-content-key="chapters.signature.number" data-content-fallback="06">06</span> <span>—</span> <span id="signature-chapter-name" data-content-key="chapters.signature.title" data-content-fallback="The Signature">The Signature</span></p>
+        </header>
+
+        <div class="signature-stage">
+          <p class="signature-intro" id="signature-intro" data-content-key="chapters.signature.introductorySentence" data-content-fallback="[Add an introductory sentence in js/content.js]" aria-hidden="true" tabindex="-1"></p>
+          <div class="signature-credit" aria-hidden="true">
+            <p class="signature-byline" data-content-key="chapters.signature.byline" data-content-fallback="A story created by">A story created by</p>
+            <h2 class="signature-name" id="signature-title" data-content-key="chapters.signature.creatorName" data-content-fallback="{creatorName}"></h2>
+          </div>
+          <p class="signature-appreciation" data-content-key="chapters.signature.appreciationMessage" data-content-fallback="[Add a final appreciation message in js/content.js]" aria-hidden="true"></p>
+          <p class="signature-closing" aria-hidden="true" data-content-key="chapters.signature.closingSignature" data-content-fallback="[Add a closing signature in js/content.js]"></p>
+        </div>
+
+        <footer class="signature-endcap" aria-hidden="true">
+          <p class="signature-endcap__title" data-content-key="chapters.signature.endTitle" data-content-fallback="BETWEEN THE LINES">BETWEEN THE LINES</p>
+          <p class="signature-endcap__edition"><span data-content-key="chapters.signature.edition" data-content-fallback="Christmas · 2026">Christmas · 2026</span><span> — </span><span data-content-key="chapters.signature.endLabel" data-content-fallback="The End">The End</span></p>
+        </footer>
+      </section>
+
+      <dialog class="object-reveal" id="object-reveal" aria-labelledby="reveal-title" aria-describedby="reveal-description reveal-message">
         <div class="object-reveal__content">
           <p class="object-reveal__eyebrow" id="reveal-object"></p>
           <h2 id="reveal-title"></h2>
+          <p class="object-reveal__description" id="reveal-description"></p>
           <p class="object-reveal__message" id="reveal-message"></p>
-          <p class="object-reveal__placeholder">Replace the bracketed line with your own words.</p>
-          <button class="object-reveal__return" type="button" autofocus>Return to the room</button>
+          <p class="object-reveal__placeholder" data-content-key="ui.dialogPlaceholderNote" data-content-fallback="Replace the bracketed lines with your own words.">Replace the bracketed line with your own words.</p>
+          <button class="object-reveal__return" type="button" autofocus data-content-key="ui.dialogReturn" data-content-fallback="Return to the room">Return to the room</button>
         </div>
       </dialog>
 

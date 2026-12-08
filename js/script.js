@@ -1,32 +1,63 @@
-const chapterSequence = [
-  { id: "arrival", number: "01", title: "The Arrival" },
-  { id: "little-things", number: "02", title: "The Little Things" },
-  { id: "unwritten-pages", number: "03", title: "The Unwritten Pages" },
-  { id: "christmas-letter", number: "05", title: "The Christmas Letter" },
-];
+const content = window.BETWEEN_THE_LINES_CONTENT || {};
 
-const objectDetails = [
+function findContentValue(path) {
+  return path.split(".").reduce((value, part) => value?.[part], content);
+}
+
+function getContentText(path, fallback, variables = {}) {
+  const configuredValue = findContentValue(path);
+  const template = typeof configuredValue === "string" && configuredValue.trim()
+    ? configuredValue
+    : fallback || `[Add ${path} in js/content.js]`;
+
+  return template.replace(/\{([^{}]+)\}/g, (token, key) => {
+    if (Object.prototype.hasOwnProperty.call(variables, key)) {
+      return String(variables[key]);
+    }
+
+    const value = findContentValue(key);
+    if (typeof value === "string" && value.trim()) return value;
+    if (key === "recipientName") return "[Add recipient's name]";
+    if (key === "creatorName") return "[Add creator's name]";
+    return `[Add ${key} in js/content.js]`;
+  });
+}
+
+for (const element of document.querySelectorAll("[data-content-key]")) {
+  element.textContent = getContentText(
+    element.dataset.contentKey,
+    element.dataset.contentFallback,
+  );
+}
+
+for (const element of document.querySelectorAll("[data-content-aria-label]")) {
+  const fallback = element.getAttribute("aria-label") || "[Add an accessible label in js/content.js]";
+  element.setAttribute(
+    "aria-label",
+    getContentText(
+      element.dataset.contentAriaLabel,
+      element.dataset.contentAriaLabelFallback || fallback,
+    ),
+  );
+}
+
+const chapterSequence = [
   {
-    id: "music-box",
-    label: "the music box",
-    kicker: "A line to make your own",
-    title: "A tune to keep close",
-    message: "[Add a song, sound, or Christmas detail that means something to you both.]",
+    id: "little-things",
+    number: getContentText("chapters.littleThings.number", "02"),
+    title: getContentText("chapters.littleThings.title", "The Little Things"),
+  },
+  {
+    id: "christmas-letter",
+    number: getContentText("chapters.christmasLetter.number", "05"),
+    title: getContentText("chapters.christmasLetter.title", "The Christmas Letter"),
+  },
+  {
+    id: "signature",
+    number: getContentText("chapters.signature.number", "06"),
+    title: getContentText("chapters.signature.title", "The Signature"),
   },
 ];
-
-const letterContent = window.BETWEEN_THE_LINES_LETTER;
-if (!letterContent) {
-  throw new Error("Christmas letter content was not loaded.");
-}
-
-for (const field of document.querySelectorAll("[data-letter-field]")) {
-  const value = letterContent[field.dataset.letterField];
-  if (typeof value !== "string") {
-    throw new TypeError(`Missing Christmas letter content: ${field.dataset.letterField}`);
-  }
-  field.textContent = value;
-}
 
 const opening = document.querySelector("#opening");
 const masthead = document.querySelector(".masthead");
@@ -37,15 +68,19 @@ const enterButton = document.querySelector(".enter-button");
 const arrivalStatus = document.querySelector("#arrival-status");
 const littleThings = document.querySelector("#little-things");
 const christmasLetter = document.querySelector("#christmas-letter");
+const signatureScene = document.querySelector("#signature");
 const chapterNumber = document.querySelector("#chapter-number");
 const chapterName = document.querySelector("#chapter-name");
 const letterChapterNumber = document.querySelector("#letter-chapter-number");
 const letterChapterName = document.querySelector("#letter-chapter-name");
+const signatureChapterNumber = document.querySelector("#signature-chapter-number");
+const signatureChapterName = document.querySelector("#signature-chapter-name");
 const chapterTitle = document.querySelector("#chapter-title");
 const roomScene = document.querySelector(".room-scene");
 const objectReveal = document.querySelector("#object-reveal");
 const revealObject = document.querySelector("#reveal-object");
 const revealTitle = document.querySelector("#reveal-title");
+const revealDescription = document.querySelector("#reveal-description");
 const revealMessage = document.querySelector("#reveal-message");
 const revealReturnButton = document.querySelector(".object-reveal__return");
 const letterJourney = document.querySelector("#letter-journey");
@@ -53,6 +88,12 @@ const letterInvitation = document.querySelector(".letter-invitation");
 const sealedEnvelope = document.querySelector(".sealed-envelope");
 const letterPaper = document.querySelector("#christmas-letter-paper");
 const letterContinue = document.querySelector(".letter-continue");
+const letterReturn = document.querySelector(".letter-return");
+const signatureIntro = document.querySelector(".signature-intro");
+const signatureCredit = document.querySelector(".signature-credit");
+const signatureAppreciation = document.querySelector(".signature-appreciation");
+const signatureClosing = document.querySelector(".signature-closing");
+const signatureEndcap = document.querySelector(".signature-endcap");
 
 const storyState = {
   currentChapter: "arrival",
@@ -80,7 +121,11 @@ function transitionToChapter(chapterId) {
   hero.inert = true;
   masthead.inert = true;
   footnote.inert = true;
-  arrivalStatus.textContent = `Entering chapter ${chapter.number}: ${chapter.title}.`;
+  arrivalStatus.textContent = getContentText(
+    "ui.status.enteringChapter",
+    "Entering chapter {number}: {title}.",
+    { number: chapter.number, title: chapter.title },
+  );
 
   const transitionDuration = prefersReducedMotion() ? 0 : 1150;
 
@@ -94,7 +139,11 @@ function transitionToChapter(chapterId) {
       opening.classList.add("is-chapter-active");
       storyState.currentChapter = chapter.id;
       storyState.isTransitioning = false;
-      arrivalStatus.textContent = `Chapter ${chapter.number}: ${chapter.title}.`;
+      arrivalStatus.textContent = getContentText(
+        "ui.status.chapter",
+        "Chapter {number}: {title}.",
+        { number: chapter.number, title: chapter.title },
+      );
       chapterTitle.focus({ preventScroll: true });
     });
   }, transitionDuration);
@@ -109,14 +158,21 @@ function transitionToChristmasLetter(button) {
   storyState.isTransitioning = true;
   roomEnvelopeToReturnTo = button;
   button.setAttribute("aria-expanded", "true");
-  button.setAttribute("aria-label", "The Christmas letter is open");
+  button.setAttribute(
+    "aria-label",
+    getContentText("interactiveObjects.envelope.openedLabel", "The Christmas letter is open"),
+  );
   littleThings.inert = true;
   christmasLetter.inert = true;
   resetLetter();
   letterChapterNumber.textContent = chapter.number;
   letterChapterName.textContent = chapter.title;
   christmasLetter.hidden = false;
-  arrivalStatus.textContent = `Entering chapter ${chapter.number}: ${chapter.title}.`;
+  arrivalStatus.textContent = getContentText(
+    "ui.status.enteringChapter",
+    "Entering chapter {number}: {title}.",
+    { number: chapter.number, title: chapter.title },
+  );
 
   window.requestAnimationFrame(() => {
     opening.classList.add("is-letter-active");
@@ -126,8 +182,14 @@ function transitionToChristmasLetter(button) {
       storyState.currentChapter = chapter.id;
       storyState.isTransitioning = false;
       christmasLetter.inert = false;
-      arrivalStatus.textContent = `Chapter ${chapter.number}: ${chapter.title}.`;
-      window.requestAnimationFrame(() => sealedEnvelope.focus({ preventScroll: true }));
+      window.requestAnimationFrame(() => {
+        sealedEnvelope.focus({ preventScroll: true });
+        arrivalStatus.textContent = getContentText(
+          "ui.status.chapter",
+          "Chapter {number}: {title}.",
+          { number: chapter.number, title: chapter.title },
+        );
+      });
     }, transitionDuration);
   });
 }
@@ -158,7 +220,10 @@ function openSealedLetter() {
   sealedEnvelope.disabled = true;
   letterContinue.disabled = true;
   letterJourney.classList.add("is-opening");
-  arrivalStatus.textContent = "The wax seal is opening.";
+  arrivalStatus.textContent = getContentText(
+    "ui.status.waxOpening",
+    "The wax seal is opening.",
+  );
 
   const openingDuration = prefersReducedMotion() ? 0 : 680;
 
@@ -169,8 +234,13 @@ function openSealedLetter() {
     letterInvitation.setAttribute("aria-hidden", "true");
     letterContinue.disabled = false;
     storyState.isOpeningLetter = false;
-    arrivalStatus.textContent = "The letter is open. Bracketed lines are placeholders for your words.";
-    window.requestAnimationFrame(() => letterPaper.focus({ preventScroll: true }));
+    window.requestAnimationFrame(() => {
+      letterPaper.focus({ preventScroll: true });
+      arrivalStatus.textContent = getContentText(
+        "ui.status.letterOpen",
+        "The letter is open. Bracketed lines are placeholders for your words.",
+      );
+    });
   }, openingDuration);
 }
 
@@ -186,7 +256,10 @@ function returnToLittleThings() {
   storyState.isTransitioning = true;
   christmasLetter.inert = true;
   opening.classList.add("is-letter-leaving");
-  arrivalStatus.textContent = "Returning to The Little Things.";
+  arrivalStatus.textContent = getContentText(
+    "ui.status.returningToRoom",
+    "Returning to The Little Things.",
+  );
 
   const transitionDuration = prefersReducedMotion() ? 0 : 900;
 
@@ -198,30 +271,155 @@ function returnToLittleThings() {
     resetLetter();
     storyState.currentChapter = "little-things";
     storyState.isTransitioning = false;
-    arrivalStatus.textContent = "Back in The Little Things.";
 
-    if (roomEnvelopeToReturnTo) {
-      roomEnvelopeToReturnTo.setAttribute("aria-expanded", "false");
-      roomEnvelopeToReturnTo.setAttribute("aria-label", "Read the Christmas letter");
-      const returnTarget = roomEnvelopeToReturnTo;
-      roomEnvelopeToReturnTo = null;
-      window.requestAnimationFrame(() => returnTarget.focus({ preventScroll: true }));
+    const returnTarget = roomEnvelopeToReturnTo;
+    if (returnTarget) {
+      returnTarget.setAttribute("aria-expanded", "false");
+      returnTarget.setAttribute(
+        "aria-label",
+        getContentText("interactiveObjects.envelope.accessibleLabel", "Read the Christmas letter"),
+      );
     }
+    roomEnvelopeToReturnTo = null;
+    window.requestAnimationFrame(() => {
+      returnTarget?.focus({ preventScroll: true });
+      arrivalStatus.textContent = getContentText(
+        "ui.status.roomRestored",
+        "Back in The Little Things.",
+      );
+    });
   }, transitionDuration);
+}
+
+function wait(duration) {
+  return new Promise((resolve) => window.setTimeout(resolve, duration));
+}
+
+function revealSignatureStage(element, status) {
+  element.setAttribute("aria-hidden", "false");
+  element.classList.add("is-visible");
+  arrivalStatus.textContent = status;
+}
+
+async function transitionToSignature() {
+  if (
+    storyState.isTransitioning
+    || storyState.isOpeningLetter
+    || storyState.currentChapter !== "christmas-letter"
+    || !letterJourney.classList.contains("is-open")
+  ) {
+    return;
+  }
+
+  const chapter = chapterSequence.find((item) => item.id === "signature");
+  if (!chapter) return;
+
+  storyState.isTransitioning = true;
+  letterContinue.disabled = true;
+  letterReturn.disabled = true;
+  christmasLetter.inert = true;
+  signatureChapterNumber.textContent = chapter.number;
+  signatureChapterName.textContent = chapter.title;
+  opening.classList.add("is-signature-transitioning");
+  arrivalStatus.textContent = getContentText(
+    "ui.status.signatureBeginning",
+    "The room grows quiet.",
+  );
+
+  await wait(prefersReducedMotion() ? 0 : 1250);
+
+  christmasLetter.hidden = true;
+  signatureScene.hidden = false;
+  await new Promise((resolve) => window.requestAnimationFrame(resolve));
+  opening.classList.remove("is-letter-active", "is-signature-transitioning");
+  opening.classList.add("is-signature-active");
+  storyState.currentChapter = chapter.id;
+
+  await wait(prefersReducedMotion() ? 0 : 650);
+  signatureIntro.setAttribute("aria-hidden", "false");
+  signatureIntro.classList.add("is-visible");
+  signatureScene.inert = false;
+  signatureIntro.focus({ preventScroll: true });
+  arrivalStatus.textContent = getContentText(
+    "chapters.signature.introductorySentence",
+    "[Add an introductory sentence in js/content.js]",
+  );
+
+  await wait(prefersReducedMotion() ? 0 : 1900);
+  revealSignatureStage(
+    signatureCredit,
+    getContentText(
+      "ui.status.creatorReveal",
+      "A story created by {creatorName}.",
+    ),
+  );
+
+  await wait(prefersReducedMotion() ? 0 : 1100);
+  revealSignatureStage(
+    signatureAppreciation,
+    getContentText(
+      "chapters.signature.appreciationMessage",
+      "[Add a final appreciation message in js/content.js]",
+    ),
+  );
+
+  await wait(prefersReducedMotion() ? 0 : 1100);
+  revealSignatureStage(
+    signatureClosing,
+    getContentText(
+      "chapters.signature.closingSignature",
+      "[Add a closing signature in js/content.js]",
+    ),
+  );
+
+  await wait(prefersReducedMotion() ? 0 : 1150);
+  revealSignatureStage(
+    signatureEndcap,
+    getContentText(
+      "ui.status.ending",
+      "{endLabel}. Between the Lines — Christmas {year}.",
+      {
+        endLabel: getContentText("chapters.signature.endLabel", "The End"),
+        year: getContentText("site.year", "2026"),
+      },
+    ),
+  );
+  storyState.isTransitioning = false;
 }
 
 function openObject(objectId, button) {
   if (objectReveal.open || isClosingReveal) return;
 
-  const detail = objectDetails.find((item) => item.id === objectId);
-  if (!detail) return;
+  const contentKey = objectId === "music-box" ? "musicBox" : objectId;
+  const fallbackLabel = objectId === "music-box" ? "Music box" : "object";
+  const label = getContentText(
+    `interactiveObjects.${contentKey}.label`,
+    fallbackLabel,
+  );
+  const revealLabel = getContentText(
+    `interactiveObjects.${contentKey}.revealLabel`,
+    label,
+  );
 
   objectToReturnTo = button;
   button.setAttribute("aria-expanded", "true");
-  button.setAttribute("aria-label", `Close ${detail.label} reveal`);
-  revealObject.textContent = detail.label;
-  revealTitle.textContent = detail.title;
-  revealMessage.textContent = detail.message;
+  button.setAttribute(
+    "aria-label",
+    getContentText("ui.closeReveal", "Close {label} reveal", { label }),
+  );
+  revealObject.textContent = revealLabel;
+  revealTitle.textContent = getContentText(
+    `interactiveObjects.${contentKey}.title`,
+    `[Add a title for ${label} in js/content.js]`,
+  );
+  revealDescription.textContent = getContentText(
+    `interactiveObjects.${contentKey}.description`,
+    `[Add a description of this interactive object in js/content.js]`,
+  );
+  revealMessage.textContent = getContentText(
+    `hiddenMessages.${contentKey}`,
+    `[Add a hidden message for ${label} in js/content.js]`,
+  );
   objectReveal.showModal();
 }
 
@@ -250,7 +448,8 @@ roomScene.addEventListener("click", (event) => {
 });
 
 sealedEnvelope.addEventListener("click", openSealedLetter);
-letterContinue.addEventListener("click", returnToLittleThings);
+letterContinue.addEventListener("click", transitionToSignature);
+letterReturn.addEventListener("click", returnToLittleThings);
 revealReturnButton.addEventListener("click", closeObjectReveal);
 objectReveal.addEventListener("cancel", () => {
   isClosingReveal = true;
@@ -263,7 +462,16 @@ objectReveal.addEventListener("close", () => {
   if (!returnTarget) return;
 
   returnTarget.setAttribute("aria-expanded", "false");
-  returnTarget.setAttribute("aria-label", "Open the music box");
+  const contentKey = returnTarget.dataset.object === "music-box"
+    ? "musicBox"
+    : returnTarget.dataset.object;
+  returnTarget.setAttribute(
+    "aria-label",
+    getContentText(
+      `interactiveObjects.${contentKey}.accessibleLabel`,
+      "Open the music box",
+    ),
+  );
   returnTarget.focus({ preventScroll: true });
 });
 
