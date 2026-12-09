@@ -103,7 +103,6 @@
             </button>
           </div>
         </div>
-        <p class="chapter-placeholder-note" data-content-key="chapters.littleThings.placeholderNote" data-content-fallback="Personal details are placeholders until you make them yours.">Personal details are placeholders until you make them yours.</p>
       </section>
 
       <section class="chapter chapter--letter" id="christmas-letter" aria-labelledby="letter-chapter-title" hidden>
@@ -127,16 +126,24 @@
             <span class="letter-paper__sprig" aria-hidden="true">✦</span>
             <p class="letter-paper__edition" data-content-key="chapters.christmasLetter.edition" data-content-fallback="Christmas · 2026">Christmas · 2026</p>
             <h3 class="sr-only" id="letter-page-title" data-content-key="chapters.christmasLetter.screenTitle" data-content-fallback="The Christmas Letter">A Christmas letter</h3>
-            <p class="letter-greeting" data-content-key="chapters.christmasLetter.greeting" data-content-fallback="[Add a personal greeting]"></p>
-            <p class="letter-main-message" data-content-key="chapters.christmasLetter.mainMessage" data-content-fallback="[Add the main message in js/content.js]"></p>
-            <p class="letter-appreciation" data-content-key="chapters.christmasLetter.appreciationParagraph" data-content-fallback="[Add an appreciation paragraph in js/content.js]"></p>
-            <p class="letter-closing" data-content-key="chapters.christmasLetter.closingStatement" data-content-fallback="[Add a closing statement in js/content.js]"></p>
-            <p class="letter-signature" data-content-key="chapters.christmasLetter.closingSignature" data-content-fallback="" data-content-optional></p>
+            <p class="letter-greeting" data-content-key="chapters.christmasLetter.greeting" data-content-fallback="Dear Dinah,"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.opening" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.appreciation" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.days" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.wishes" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.encouragement" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.hope" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.briefClosing" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.thanks" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.christmas" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-closing" data-content-key="chapters.christmasLetter.body.story" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-final-sentence" data-content-key="chapters.christmasLetter.body.finalSentence" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-signature" data-content-key="chapters.christmasLetter.closingSignature" data-content-fallback="With warmth,"></p>
+            <p class="letter-sender" data-content-key="chapters.christmasLetter.closingSender" data-content-fallback="Someone who's glad your story crossed his."></p>
           </article>
         </div>
 
         <footer class="letter-footer">
-          <p class="letter-placeholder-note" data-content-key="chapters.christmasLetter.placeholderNote" data-content-fallback="Bracketed lines are yours to make personal.">Bracketed lines are yours to make personal.</p>
           <div class="letter-actions">
             <button class="letter-return" type="button" data-content-key="ui.letterReturn" data-content-fallback="Back to the room">Back to the room</button>
             <button class="letter-continue" type="button" aria-controls="signature" disabled>
@@ -146,7 +153,7 @@
         </footer>
       </section>
 
-      <section class="signature-scene" id="signature" aria-labelledby="signature-title" hidden inert>
+      <section class="signature-scene" id="signature" aria-labelledby="signature-message" hidden inert>
         <div class="signature-light" aria-hidden="true"></div>
         <header class="signature-header">
           <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
@@ -154,19 +161,14 @@
         </header>
 
         <div class="signature-stage">
-          <p class="signature-intro" id="signature-intro" data-content-key="chapters.signature.introductorySentence" data-content-fallback="[Add an introductory sentence in js/content.js]" aria-hidden="true" tabindex="-1"></p>
-          <div class="signature-credit" aria-hidden="true">
-            <p class="signature-byline" data-content-key="chapters.signature.byline" data-content-fallback="A story created by">A story created by</p>
-            <h2 class="signature-name" id="signature-title" data-content-key="chapters.signature.creatorName" data-content-fallback="{creatorName}"></h2>
-          </div>
-          <p class="signature-appreciation" data-content-key="chapters.signature.appreciationMessage" data-content-fallback="[Add a final appreciation message in js/content.js]" aria-hidden="true"></p>
-          <p class="signature-closing" aria-hidden="true" data-content-key="chapters.signature.closingSignature" data-content-fallback="[Add a closing signature in js/content.js]"></p>
+          <article class="signature-letter" tabindex="-1" aria-labelledby="signature-message">
+            <p class="signature-letter__message" id="signature-message" data-content-key="chapters.signature.closingMessage" data-content-fallback="Perhaps someday, you'll understand everything I left between the lines.">Perhaps someday, you'll understand everything I left between the lines.</p>
+            <svg class="signature-ink" viewBox="0 0 300 170" role="img" aria-labelledby="signature-ink-title">
+              <title id="signature-ink-title">Gerryl</title>
+              <path pathLength="1" d="M37 91C34 74 47 57 65 54C83 51 98 63 98 78C98 92 87 102 75 100C62 98 59 84 69 78C78 72 91 78 98 89C106 102 100 120 91 133C82 146 68 145 65 136C62 127 77 123 89 113C103 102 110 83 119 79C128 75 126 91 124 100C129 89 140 79 149 80C157 81 153 94 147 99C154 89 165 79 174 81C182 83 177 95 171 100C179 89 190 80 199 82C207 84 202 96 196 101C205 96 214 85 217 74C220 65 217 61 212 66C205 74 201 101 194 116C189 127 182 130 177 125C173 121 179 116 187 117C200 118 214 105 222 88C228 75 226 66 221 66C214 66 211 83 212 96C213 107 224 106 237 97C249 89 258 82 266 84C274 86 270 97 263 102" />
+            </svg>
+          </article>
         </div>
-
-        <footer class="signature-endcap" aria-hidden="true">
-          <p class="signature-endcap__title" data-content-key="chapters.signature.endTitle" data-content-fallback="BETWEEN THE LINES">BETWEEN THE LINES</p>
-          <p class="signature-endcap__edition"><span data-content-key="chapters.signature.edition" data-content-fallback="Christmas · 2026">Christmas · 2026</span><span> — </span><span data-content-key="chapters.signature.endLabel" data-content-fallback="The End">The End</span></p>
-        </footer>
       </section>
 
       <dialog class="object-reveal" id="object-reveal" aria-labelledby="reveal-title" aria-describedby="reveal-description reveal-message">
@@ -175,7 +177,6 @@
           <h2 id="reveal-title"></h2>
           <p class="object-reveal__description" id="reveal-description"></p>
           <p class="object-reveal__message" id="reveal-message"></p>
-          <p class="object-reveal__placeholder" data-content-key="ui.dialogPlaceholderNote" data-content-fallback="Replace the bracketed lines with your own words.">Replace the bracketed line with your own words.</p>
           <button class="object-reveal__return" type="button" autofocus data-content-key="ui.dialogReturn" data-content-fallback="Return to the room">Return to the room</button>
         </div>
       </dialog>

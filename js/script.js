@@ -96,11 +96,8 @@ const sealedEnvelope = document.querySelector(".sealed-envelope");
 const letterPaper = document.querySelector("#christmas-letter-paper");
 const letterContinue = document.querySelector(".letter-continue");
 const letterReturn = document.querySelector(".letter-return");
-const signatureIntro = document.querySelector(".signature-intro");
-const signatureCredit = document.querySelector(".signature-credit");
-const signatureAppreciation = document.querySelector(".signature-appreciation");
-const signatureClosing = document.querySelector(".signature-closing");
-const signatureEndcap = document.querySelector(".signature-endcap");
+const signatureLetter = document.querySelector(".signature-letter");
+const signatureInk = document.querySelector(".signature-ink");
 
 const storyState = {
   currentChapter: "arrival",
@@ -134,16 +131,17 @@ function transitionToChapter(chapterId) {
     { number: chapter.number, title: chapter.title },
   );
 
-  const transitionDuration = prefersReducedMotion() ? 0 : 1150;
+  chapterNumber.textContent = chapter.number;
+  chapterName.textContent = chapter.title;
+  littleThings.hidden = false;
+  littleThings.inert = true;
+  arrivalNote.setAttribute("aria-hidden", "true");
 
-  window.setTimeout(() => {
-    chapterNumber.textContent = chapter.number;
-    chapterName.textContent = chapter.title;
-    littleThings.hidden = false;
-    arrivalNote.setAttribute("aria-hidden", "true");
+  window.requestAnimationFrame(() => {
+    opening.classList.add("is-chapter-active");
 
-    window.requestAnimationFrame(() => {
-      opening.classList.add("is-chapter-active");
+    window.setTimeout(() => {
+      littleThings.inert = false;
       storyState.currentChapter = chapter.id;
       storyState.isTransitioning = false;
       arrivalStatus.textContent = getContentText(
@@ -152,8 +150,8 @@ function transitionToChapter(chapterId) {
         { number: chapter.number, title: chapter.title },
       );
       chapterTitle.focus({ preventScroll: true });
-    });
-  }, transitionDuration);
+    }, prefersReducedMotion() ? 0 : 850);
+  });
 }
 
 function transitionToChristmasLetter(button) {
@@ -183,7 +181,7 @@ function transitionToChristmasLetter(button) {
 
   window.requestAnimationFrame(() => {
     opening.classList.add("is-letter-active");
-    const transitionDuration = prefersReducedMotion() ? 0 : 900;
+    const transitionDuration = prefersReducedMotion() ? 0 : 850;
 
     window.setTimeout(() => {
       storyState.currentChapter = chapter.id;
@@ -202,7 +200,7 @@ function transitionToChristmasLetter(button) {
 }
 
 function resetLetter() {
-  letterJourney.classList.remove("is-opening", "is-open");
+  letterJourney.classList.remove("is-opening", "is-emerging", "is-open");
   sealedEnvelope.disabled = false;
   sealedEnvelope.inert = false;
   sealedEnvelope.setAttribute("aria-expanded", "false");
@@ -214,7 +212,23 @@ function resetLetter() {
   letterContinue.disabled = true;
 }
 
-function openSealedLetter() {
+function updateLetterReadProgress() {
+  if (letterPaper.hidden || !letterJourney.classList.contains("is-open")) return;
+
+  const isAtEnd = letterPaper.scrollHeight <= letterPaper.clientHeight + 1
+    || letterPaper.scrollTop + letterPaper.clientHeight >= letterPaper.scrollHeight - 24;
+  const wasDisabled = letterContinue.disabled;
+  letterContinue.disabled = !isAtEnd;
+
+  if (wasDisabled && isAtEnd) {
+    arrivalStatus.textContent = getContentText(
+      "ui.status.letterRead",
+      "You’ve reached the end of the letter. Continue when you’re ready.",
+    );
+  }
+}
+
+async function openSealedLetter() {
   if (
     storyState.currentChapter !== "christmas-letter"
     || storyState.isOpeningLetter
@@ -232,23 +246,26 @@ function openSealedLetter() {
     "The wax seal is opening.",
   );
 
-  const openingDuration = prefersReducedMotion() ? 0 : 680;
+  await wait(prefersReducedMotion() ? 0 : 320);
+  letterPaper.hidden = false;
+  letterJourney.classList.add("is-emerging");
+  await new Promise((resolve) => window.requestAnimationFrame(resolve));
+  await wait(prefersReducedMotion() ? 0 : 300);
+  letterJourney.classList.remove("is-emerging");
+  letterJourney.classList.add("is-open");
+  letterInvitation.inert = true;
+  letterInvitation.setAttribute("aria-hidden", "true");
 
-  window.setTimeout(() => {
-    letterPaper.hidden = false;
-    letterJourney.classList.add("is-open");
-    letterInvitation.inert = true;
-    letterInvitation.setAttribute("aria-hidden", "true");
-    letterContinue.disabled = false;
-    storyState.isOpeningLetter = false;
-    window.requestAnimationFrame(() => {
-      letterPaper.focus({ preventScroll: true });
-      arrivalStatus.textContent = getContentText(
-        "ui.status.letterOpen",
-        "The letter is open. Bracketed lines are placeholders for your words.",
-      );
-    });
-  }, openingDuration);
+  await wait(prefersReducedMotion() ? 0 : 700);
+  storyState.isOpeningLetter = false;
+  letterPaper.focus({ preventScroll: true });
+  updateLetterReadProgress();
+  if (letterContinue.disabled) {
+    arrivalStatus.textContent = getContentText(
+      "ui.status.letterOpen",
+      "The letter is open. Read through to the end to continue.",
+    );
+  }
 }
 
 function returnToLittleThings() {
@@ -268,7 +285,7 @@ function returnToLittleThings() {
     "Returning to The Little Things.",
   );
 
-  const transitionDuration = prefersReducedMotion() ? 0 : 900;
+  const transitionDuration = prefersReducedMotion() ? 0 : 850;
 
   window.setTimeout(() => {
     opening.classList.remove("is-letter-active", "is-letter-leaving");
@@ -302,12 +319,6 @@ function wait(duration) {
   return new Promise((resolve) => window.setTimeout(resolve, duration));
 }
 
-function revealSignatureStage(element, status) {
-  element.setAttribute("aria-hidden", "false");
-  element.classList.add("is-visible");
-  arrivalStatus.textContent = status;
-}
-
 async function transitionToSignature() {
   if (
     storyState.isTransitioning
@@ -333,63 +344,31 @@ async function transitionToSignature() {
     "The room grows quiet.",
   );
 
-  await wait(prefersReducedMotion() ? 0 : 1250);
-
-  christmasLetter.hidden = true;
   signatureScene.hidden = false;
   await new Promise((resolve) => window.requestAnimationFrame(resolve));
-  opening.classList.remove("is-letter-active", "is-signature-transitioning");
   opening.classList.add("is-signature-active");
+
+  await wait(prefersReducedMotion() ? 0 : 1050);
+
+  christmasLetter.hidden = true;
+  opening.classList.remove("is-letter-active", "is-signature-transitioning");
   storyState.currentChapter = chapter.id;
 
-  await wait(prefersReducedMotion() ? 0 : 650);
-  signatureIntro.setAttribute("aria-hidden", "false");
-  signatureIntro.classList.add("is-visible");
+  await wait(prefersReducedMotion() ? 0 : 500);
+  signatureLetter.classList.add("is-visible");
   signatureScene.inert = false;
-  signatureIntro.focus({ preventScroll: true });
+  signatureLetter.focus({ preventScroll: true });
   arrivalStatus.textContent = getContentText(
-    "chapters.signature.introductorySentence",
-    "[Add an introductory sentence in js/content.js]",
+    "chapters.signature.closingMessage",
+    "Perhaps someday, you'll understand everything I left between the lines.",
   );
 
-  await wait(prefersReducedMotion() ? 0 : 1900);
-  revealSignatureStage(
-    signatureCredit,
-    getContentText(
-      "ui.status.creatorReveal",
-      "A story created by {creatorName}.",
-    ),
-  );
-
-  await wait(prefersReducedMotion() ? 0 : 1100);
-  revealSignatureStage(
-    signatureAppreciation,
-    getContentText(
-      "chapters.signature.appreciationMessage",
-      "[Add a final appreciation message in js/content.js]",
-    ),
-  );
-
-  await wait(prefersReducedMotion() ? 0 : 1100);
-  revealSignatureStage(
-    signatureClosing,
-    getContentText(
-      "chapters.signature.closingSignature",
-      "[Add a closing signature in js/content.js]",
-    ),
-  );
-
-  await wait(prefersReducedMotion() ? 0 : 1150);
-  revealSignatureStage(
-    signatureEndcap,
-    getContentText(
-      "ui.status.ending",
-      "{endLabel}. Between the Lines — Christmas {year}.",
-      {
-        endLabel: getContentText("chapters.signature.endLabel", "The End"),
-        year: getContentText("site.year", "2026"),
-      },
-    ),
+  await wait(prefersReducedMotion() ? 0 : 900);
+  signatureInk.classList.add("is-signing");
+  await wait(prefersReducedMotion() ? 0 : 2700);
+  arrivalStatus.textContent = getContentText(
+    "ui.status.signatureComplete",
+    "Gerryl's handwritten signature is complete.",
   );
   storyState.isTransitioning = false;
 }
@@ -455,6 +434,7 @@ roomScene.addEventListener("click", (event) => {
 });
 
 sealedEnvelope.addEventListener("click", openSealedLetter);
+letterPaper.addEventListener("scroll", updateLetterReadProgress, { passive: true });
 letterContinue.addEventListener("click", transitionToSignature);
 letterReturn.addEventListener("click", returnToLittleThings);
 revealReturnButton.addEventListener("click", closeObjectReveal);
