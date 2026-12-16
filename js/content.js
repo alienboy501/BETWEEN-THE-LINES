@@ -63,6 +63,7 @@ window.BETWEEN_THE_LINES_CONTENT = {
       number: "06",
       title: "The Signature",
       closingMessage: "Perhaps someday, you'll understand everything I left between the lines.",
+      finalMessage: "Until our stories meet again.",
     },
   },
   interactiveObjects: {
@@ -75,12 +76,12 @@ window.BETWEEN_THE_LINES_CONTENT = {
       label: "Music box",
       accessibleLabel: "Open the music box",
       revealLabel: "the music box",
-      title: "I hope You will always be ok",
-      description: "Thank u for everything u have done with me.",
+      title: "I hope you will always be okay",
+      description: "Thank you for everything you've done for me.",
     },
   },
   hiddenMessages: {
-    musicBox: "I will never forget you. I will always be with u even if we may seem far away from each other.I pray that our stories my meet again.",
+    musicBox: "I will never forget you. I will always be with you, even if we may seem far apart. I pray that our paths may meet again.",
   },
   ui: {
     homeLabel: "Between the Lines, home",
@@ -95,7 +96,6 @@ window.BETWEEN_THE_LINES_CONTENT = {
       enteringChapter: "Entering chapter {number}: {title}.",
       chapter: "Chapter {number}: {title}.",
       waxOpening: "The wax seal is opening.",
-      letterOpen: "The letter is open. Bracketed lines are placeholders for your words.",
       returningToRoom: "Returning to The Little Things.",
       roomRestored: "Back in The Little Things.",
       signatureBeginning: "The room grows quiet.",

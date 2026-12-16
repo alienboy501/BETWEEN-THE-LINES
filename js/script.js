@@ -98,6 +98,9 @@ const letterContinue = document.querySelector(".letter-continue");
 const letterReturn = document.querySelector(".letter-return");
 const signatureLetter = document.querySelector(".signature-letter");
 const signatureInk = document.querySelector(".signature-ink");
+const endingScene = document.querySelector("#ending-scene");
+const endingEnvelope = document.querySelector(".closing-envelope");
+const endingMessage = document.querySelector(".ending-message");
 
 const storyState = {
   currentChapter: "arrival",
@@ -204,6 +207,8 @@ function resetLetter() {
   sealedEnvelope.disabled = false;
   sealedEnvelope.inert = false;
   sealedEnvelope.setAttribute("aria-expanded", "false");
+  sealedEnvelope.removeAttribute("aria-busy");
+  letterReturn.disabled = false;
   letterInvitation.hidden = false;
   letterInvitation.inert = false;
   letterInvitation.removeAttribute("aria-hidden");
@@ -239,6 +244,9 @@ async function openSealedLetter() {
 
   storyState.isOpeningLetter = true;
   sealedEnvelope.disabled = true;
+  sealedEnvelope.setAttribute("aria-expanded", "true");
+  sealedEnvelope.setAttribute("aria-busy", "true");
+  letterReturn.disabled = true;
   letterContinue.disabled = true;
   letterJourney.classList.add("is-opening");
   arrivalStatus.textContent = getContentText(
@@ -258,6 +266,14 @@ async function openSealedLetter() {
 
   await wait(prefersReducedMotion() ? 0 : 700);
   storyState.isOpeningLetter = false;
+  sealedEnvelope.removeAttribute("aria-busy");
+  letterReturn.disabled = false;
+  const revealElements = letterPaper.querySelectorAll(
+    ".letter-greeting, .letter-main-message, .letter-closing, .letter-final-sentence, .letter-signature, .letter-sender",
+  );
+  revealElements.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${Math.min(index * 45, 420)}ms`);
+  });
   letterPaper.focus({ preventScroll: true });
   updateLetterReadProgress();
   if (letterContinue.disabled) {
@@ -320,6 +336,12 @@ function wait(duration) {
 }
 
 async function transitionToSignature() {
+  if (storyState.isOpeningLetter) {
+    await wait(prefersReducedMotion() ? 50 : 800);
+  }
+  if (storyState.isTransitioning) {
+    await wait(prefersReducedMotion() ? 50 : 900);
+  }
   if (
     storyState.isTransitioning
     || storyState.isOpeningLetter
@@ -370,6 +392,32 @@ async function transitionToSignature() {
     "ui.status.signatureComplete",
     "Gerryl's handwritten signature is complete.",
   );
+
+  if (!prefersReducedMotion()) {
+    await wait(1200);
+    signatureLetter.classList.add("is-folding");
+    await wait(1050);
+  }
+
+  signatureScene.hidden = true;
+  signatureScene.inert = true;
+  endingScene.hidden = false;
+  endingScene.inert = true;
+  window.requestAnimationFrame(() => {
+    endingScene.classList.add("is-visible");
+  });
+
+  await wait(prefersReducedMotion() ? 0 : 900);
+  endingEnvelope.classList.add("is-closing");
+  await wait(prefersReducedMotion() ? 0 : 1200);
+  endingEnvelope.classList.add("is-sealed");
+  endingMessage.classList.add("is-visible");
+  endingScene.inert = false;
+  endingScene.classList.add("is-finished");
+  endingMessage.setAttribute("tabindex", "-1");
+  endingMessage.focus({ preventScroll: true });
+  signatureLetter.classList.remove("is-folding", "is-visible");
+  signatureInk.classList.remove("is-signing");
   storyState.isTransitioning = false;
 }
 
