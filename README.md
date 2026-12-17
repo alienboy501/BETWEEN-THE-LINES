@@ -1,6 +1,6 @@
 # Between the Lines
 
-Between the Lines is a small, cinematic Christmas friendship experience. Visitors enter a quiet winter scene, explore a Christmas room, open a letter and music box, and can continue to a final handwritten SVG signature reveal.
+Between the Lines is a small, cinematic Christmas friendship experience. Visitors enter a quiet winter scene, explore a Christmas room, open a letter and music box, and can continue through a handwritten SVG signature reveal to a final closing scene.
 
 The site is built as a static website. It has no server-side application, package manager dependencies, or compilation step.
 
@@ -79,6 +79,7 @@ The implemented visitor path is:
 2. **The Little Things:** The Christmas room offers an envelope and a music box.
 3. **Christmas Letter:** Selecting the room envelope leads to a sealed envelope. Opening it reveals the letter; the reader can scroll and continue after reaching its end, or return to the room.
 4. **The Signature:** Continuing from the end of the letter transitions to the final message and animated SVG signature.
+5. **The Ending:** After the signature completes, the paper folds into a closing envelope, a wax seal appears, and a short final message settles into the dark atmosphere.
 
 The music box opens a native modal dialog. It can be dismissed with its return button, Escape, or the dialog backdrop; focus returns to the object that opened it.
 
@@ -97,6 +98,7 @@ The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does
 | Scene transitions and interaction state | `js/script.js` | `transitionToChapter`, `transitionToChristmasLetter`, `returnToLittleThings`, and `transitionToSignature` manage the implemented journey. |
 | Handwritten signature shape | `index.html` | The signature is an inline SVG `<path>` with an accessible SVG title. Edit the path only if you intend to change the signature artwork. |
 | Signature reveal timing and stroke animation | `js/script.js` and `css/style.css` | JavaScript sequences the reveal; the `signature-write` CSS animation draws the SVG path. The displayed SVG accessible name is also in `index.html`. |
+| Final fold-to-envelope ending | `index.html`, `js/script.js`, and `css/style.css` | `index.html` contains the ending scene, JavaScript sequences the fold and closing envelope, and CSS controls the fold, seal, particles, and final message. |
 | Responsive layouts | `css/style.css` | Review the media queries near the end of the file, including small-width, tablet, short-height, and reduced-motion rules. |
 | Accessibility and motion preferences | `index.html`, `js/script.js`, `css/style.css` | Semantic sections and controls, ARIA labels/status, focus restoration, `inert` scene handling, visible focus styles, and reduced-motion handling are implemented across these files. |
 

@@ -256,6 +256,12 @@ async function openSealedLetter() {
 
   await wait(prefersReducedMotion() ? 0 : 320);
   letterPaper.hidden = false;
+  const revealElements = letterPaper.querySelectorAll(
+    ".letter-greeting, .letter-main-message, .letter-closing, .letter-final-sentence, .letter-signature, .letter-sender",
+  );
+  revealElements.forEach((element, index) => {
+    element.style.setProperty("--reveal-delay", `${Math.min(index * 45, 420)}ms`);
+  });
   letterJourney.classList.add("is-emerging");
   await new Promise((resolve) => window.requestAnimationFrame(resolve));
   await wait(prefersReducedMotion() ? 0 : 300);
@@ -268,12 +274,6 @@ async function openSealedLetter() {
   storyState.isOpeningLetter = false;
   sealedEnvelope.removeAttribute("aria-busy");
   letterReturn.disabled = false;
-  const revealElements = letterPaper.querySelectorAll(
-    ".letter-greeting, .letter-main-message, .letter-closing, .letter-final-sentence, .letter-signature, .letter-sender",
-  );
-  revealElements.forEach((element, index) => {
-    element.style.setProperty("--reveal-delay", `${Math.min(index * 45, 420)}ms`);
-  });
   letterPaper.focus({ preventScroll: true });
   updateLetterReadProgress();
   if (letterContinue.disabled) {
