@@ -636,7 +636,6 @@ objectReveal.addEventListener("cancel", () => {
 
 objectReveal.addEventListener("close", () => {
   if (spotifyController) {
-    spotifyController.pause();
     spotifyController.destroy();
     spotifyController = null;
   }
