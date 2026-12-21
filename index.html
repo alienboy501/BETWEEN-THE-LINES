@@ -9,9 +9,9 @@
       content="Between the Lines — a Christmas 2026 friendship experience."
     >
     <title>Between the Lines — Christmas 2026</title>
-    <link rel="stylesheet" href="css/style.css?v=spotify-player-4">
-    <script src="js/content.js?v=spotify-player-4" defer></script>
-    <script src="js/script.js?v=spotify-player-5" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=youtube-player-1">
+    <script src="js/content.js?v=youtube-player-1" defer></script>
+    <script src="js/script.js?v=youtube-player-1" defer></script>
   </head>
   <body>
     <main class="opening" id="opening">
@@ -190,25 +190,28 @@
           <p class="object-reveal__eyebrow" id="reveal-object"></p>
           <h2 id="reveal-title"></h2>
           <p class="object-reveal__description" id="reveal-description"></p>
-          <section class="spotify-player" id="spotify-player" aria-label="Now playing on Spotify" hidden>
-            <div class="spotify-player__header">
-              <span class="spotify-player__brand">
+          <section class="youtube-player" id="youtube-player" aria-label="YouTube music player" hidden>
+            <div class="youtube-player__header">
+              <span class="youtube-player__brand">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <circle cx="12" cy="12" r="12" />
-                  <path d="M5.2 8.8c4.7-1.4 9.9-.9 13.7 1.5M6.2 12.1c3.9-1.1 8.1-.7 11.3 1.3m-10.2 2c3-.8 6.1-.5 8.6 1" />
+                  <rect x="1" y="4" width="22" height="16" rx="5" />
+                  <path d="m10 8 6 4-6 4z" />
                 </svg>
-                Spotify
+                YouTube
               </span>
-              <span class="spotify-player__now-playing">Now playing</span>
+              <span class="youtube-player__now-playing" aria-live="polite" aria-atomic="true">Ready to play</span>
             </div>
-            <p class="spotify-player__track" id="spotify-track">her <span>·</span> JVKE</p>
-            <div class="spotify-player__embed" id="spotify-embed"></div>
-            <p class="spotify-player__status" id="spotify-status" role="status" hidden></p>
-            <div class="spotify-player__controls" role="group" aria-label="Track progress">
-              <label class="sr-only" for="spotify-progress">Track progress</label>
+            <div class="youtube-player__track-row">
+              <img class="youtube-player__artwork" id="youtube-artwork" alt="" hidden>
+              <p class="youtube-player__track" id="youtube-track">her <span>·</span> JVKE</p>
+            </div>
+            <div class="youtube-player__embed" id="youtube-embed"></div>
+            <p class="youtube-player__status" id="youtube-status" role="status" hidden></p>
+            <div class="youtube-player__controls" role="group" aria-label="Track progress">
+              <label class="sr-only" for="youtube-progress">Track progress</label>
               <input
-                class="spotify-player__progress"
-                id="spotify-progress"
+                class="youtube-player__progress"
+                id="youtube-progress"
                 type="range"
                 min="0"
                 max="0"
@@ -217,14 +220,14 @@
                 aria-valuetext="Playback duration unavailable"
                 disabled
               >
-              <span class="spotify-player__time" id="spotify-time" aria-live="off">--:-- / --:--</span>
+              <span class="youtube-player__time" id="youtube-time" aria-live="off">--:-- / --:--</span>
             </div>
             <a
-              class="spotify-player__fallback"
-              href="https://open.spotify.com/track/6G9YlbU3ByPJQvOFDRdwyM"
+              class="youtube-player__fallback"
+              href="https://www.youtube.com/watch?v=mpxEUex3dek"
               target="_blank"
               rel="noopener noreferrer"
-            >Listen to the full track on Spotify <span aria-hidden="true">↗</span></a>
+            >Watch the full track on YouTube <span aria-hidden="true">↗</span></a>
           </section>
           <p class="object-reveal__message" id="reveal-message"></p>
           <button class="object-reveal__return" type="button" autofocus data-content-key="ui.dialogReturn" data-content-fallback="Return to the room">Return to the room</button>

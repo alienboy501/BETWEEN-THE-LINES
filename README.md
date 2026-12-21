@@ -12,7 +12,7 @@ The site is built as a static website. It has no server-side application, packag
 - Inline SVG for the room illustrations and the drawn signature.
 - Native browser APIs, including the HTML dialog, focus management, and reduced-motion preference detection.
 
-There are no third-party runtime dependencies or downloaded fonts. Typography uses system-font fallbacks. Spotify’s official iFrame API and track artwork are loaded on demand when the music box is opened.
+There are no third-party runtime dependencies or downloaded fonts. Typography uses system-font fallbacks. YouTube’s official IFrame Player API and the existing track artwork are loaded on demand when the music box is opened.
 
 ## Project structure
 
@@ -24,7 +24,7 @@ There are no third-party runtime dependencies or downloaded fonts. Typography us
 ├── lindsay.html     # Separate Lindsay experience; the root page remains Dinah's
 ├── js/
 │   ├── content.js   # Dinah story copy, labels, and chapter data
-│   ├── lindsay-content.js # Lindsay story copy and Spotify track configuration
+│   ├── lindsay-content.js # Lindsay story copy and YouTube track configuration
 │   └── script.js    # Content rendering and interaction/state logic
 ├── .gitignore       # Common local and generated files excluded from Git
 └── README.md        # Project and maintenance documentation
@@ -68,6 +68,7 @@ Before publishing a change, check JavaScript syntax (requires Node.js) and white
 
 ```sh
 node --check js/content.js
+node --check js/lindsay-content.js
 node --check js/script.js
 git diff --check
 ```
@@ -84,7 +85,7 @@ The implemented visitor path is:
 4. **The Signature:** Continuing from the end of the letter transitions to the final message and animated SVG signature.
 5. **The Ending:** After the signature completes, the paper folds into a closing envelope, a wax seal appears, and a short final message settles into the dark atmosphere.
 
-The root experience belongs to Dinah and uses its Spotify configuration in `js/content.js`. Lindsay’s separate `/lindsay.html` experience loads her track details from `js/lindsay-content.js`. Both pages use the same Spotify iFrame player, layout, responsive styling, progress display, and seek behavior; Spotify supplies its own playback controls and the selected track’s artwork. Duration and position come only from Spotify playback events. Spotify currently provides a short preview for Lindsay’s track, and no licensed full-length audio file is bundled, so **Listen to the full track on Spotify** is the full-track route when available. Closing the dialog unloads the embed and restores focus.
+The root experience belongs to Dinah and uses its YouTube track configuration in `js/content.js`. Lindsay’s separate `/lindsay.html` experience loads her track details from `js/lindsay-content.js`. Both pages share the official YouTube IFrame Player API, the existing artwork and track metadata, responsive player styling, and a progress display with seeking. YouTube provides the play/pause controls and full available playback for each configured official video; playback never starts until the visitor presses play. Closing the dialog destroys the player and restores focus.
 
 The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does not currently have a rendered scene or a navigation path. It is not part of the visitor flow.
 
@@ -93,7 +94,7 @@ The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does
 | Feature | File(s) | Notes |
 | --- | --- | --- |
 | Christmas letter and music-box wording | `js/content.js` | Update the existing content values. Keep the letter wording and paragraph order intentional. |
-| Lindsay experience and music details | `lindsay.html`, `js/lindsay-content.js` | The separate Lindsay page uses Lindsay-specific copy and Spotify track configuration with the shared music-player presentation. The root `index.html` remains Dinah's experience. |
+| Lindsay experience and music details | `lindsay.html`, `js/lindsay-content.js` | The separate Lindsay page uses Lindsay-specific copy and YouTube track configuration with the shared music-player presentation. The root `index.html` remains Dinah's experience. |
 | Opening and chapter copy, labels, and status messages | `js/content.js` | Text and accessible labels are keyed under `opening`, `chapters`, `interactiveObjects`, `hiddenMessages`, and `ui`. |
 | Page structure and scene markup | `index.html` | Contains the opening, room, letter, signature, and music-box dialog. Keep IDs referenced by JavaScript and ARIA attributes consistent. |
 | Snow, distant lights, fireplace glow, and room artwork styling | `css/style.css` | The atmospheric layers and CSS keyframes are near the start of the stylesheet; the room scene and object styles follow. Room illustrations are inline SVG in `index.html`. |

@@ -78,6 +78,13 @@ window.BETWEEN_THE_LINES_CONTENT = {
       revealLabel: "the music box",
       title: "I hope you will always be okay",
       description: "Thank you for everything you've done for me.",
+      youtube: {
+        title: "her",
+        artist: "JVKE",
+        videoId: "mpxEUex3dek",
+        coverUrl: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02a0934c15232680a3afc9da6e",
+        iframeLabel: "YouTube player for her by JVKE",
+      },
     },
   },
   hiddenMessages: {
