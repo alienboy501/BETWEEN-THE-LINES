@@ -134,7 +134,7 @@ There is no automated browser matrix in this repository. When a change affects l
 
 ## Deployment
 
-The current GitHub Pages configuration is **Deploy from a branch**, using branch `master` and the repository root (`/`). HTTPS is enforced. There is no checked-in Pages workflow or separate publishing directory.
+The current GitHub Pages configuration is **Deploy from a branch**, using branch `main` and the repository root (`/`). HTTPS is enforced. There is no checked-in Pages workflow or separate publishing directory.
 
 The published site is:
 
@@ -150,12 +150,12 @@ To publish a future update:
    git diff
    ```
 
-3. Stage and commit only the reviewed files, then push the approved update to `master`:
+3. Stage and commit only the reviewed files, then push the approved update to `main`:
 
    ```sh
    git add README.md
    git commit -m "Describe the documentation change"
-   git push origin master
+   git push origin main
    ```
 
    Replace the example staging path and commit message with the actual files and purpose of your change. Do not use `git add .` unless you have checked every change in the working tree.
@@ -173,6 +173,6 @@ Pushing to the configured branch publishes changes to the public site. Do not pu
 | Text remains blank or shows a fallback | Confirm the `data-content-key` in `index.html` matches the nested key in `js/content.js`, and check for spelling or capitalization differences. |
 | A room object or button does not respond | Confirm the relevant `data-object` value and element selector still match the event handling in `js/script.js`; check the console for errors. |
 | Continue remains disabled | The letter is intentionally gated until its paper is fully read. Scroll the paper container to its end. |
-| Content or style changes do not appear online | Confirm the push reached `master`, the Pages deployment succeeded, and then reload without using a stale cached page. |
-| Deployment reports an error | Check the Pages build/deployment status and verify Pages still uses `master` and `/(root)`. |
+| Content or style changes do not appear online | Confirm the push reached `main`, the Pages deployment succeeded, and then reload without using a stale cached page. |
+| Deployment reports an error | Check the Pages build/deployment status and verify Pages still uses `main` and `/(root)`. |
 | A new browser behaves differently | Test the native dialog and `inert` support, inspect the console, and test with reduced motion enabled. No separate compatibility polyfills are currently included. |
