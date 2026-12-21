@@ -161,6 +161,8 @@ To publish a future update:
    Replace the example staging path and commit message with the actual files and purpose of your change. Do not use `git add .` unless you have checked every change in the working tree.
 4. Check the repository’s **Actions** or **Settings → Pages** deployment status. Wait for the Pages build/deployment to complete, then open the public URL and verify the update.
 
+When changing CSS or JavaScript, update the `v` query value on the corresponding asset URLs in `index.html`. This cache-busts static assets so a browser cannot reuse an older file with the same path after deployment.
+
 Pushing to the configured branch publishes changes to the public site. Do not push until you intend to release them.
 
 ## Troubleshooting
