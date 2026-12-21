@@ -950,6 +950,100 @@ h1 span {
   line-height: 1.7;
 }
 
+.object-reveal--music-box {
+  width: min(600px, calc(100vw - 24px));
+  max-width: 600px;
+  padding: clamp(20px, 5vw, 42px);
+}
+
+.spotify-player {
+  margin: 24px auto 0;
+  padding: 16px;
+  border: 1px solid rgba(197, 164, 109, 0.26);
+  background: rgba(8, 10, 10, 0.72);
+  text-align: left;
+}
+
+.spotify-player__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.spotify-player__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.spotify-player__brand svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  fill: #1ed760;
+}
+
+.spotify-player__brand path {
+  fill: none;
+  stroke: #101014;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.spotify-player__now-playing {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.spotify-player__track {
+  margin: 14px 0 12px;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
+.spotify-player__track span {
+  padding: 0 4px;
+  color: var(--gold);
+}
+
+.spotify-player iframe {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 8px;
+  background: #282828;
+}
+
+.spotify-player__fallback {
+  display: inline-block;
+  min-height: 44px;
+  padding-top: 15px;
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-decoration-color: rgba(197, 164, 109, 0.45);
+  text-underline-offset: 4px;
+}
+
+.spotify-player__fallback:hover,
+.spotify-player__fallback:focus-visible {
+  color: var(--ivory);
+}
+
+.spotify-player__fallback:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
 .object-reveal__message {
   margin: 22px auto 0;
   max-width: 440px;
@@ -2215,6 +2309,14 @@ h1 span {
 
   .letter-main-message {
     font-size: 16px;
+  }
+
+  .object-reveal--music-box {
+    padding: 16px;
+  }
+
+  .spotify-player {
+    padding: 12px;
   }
 }
 

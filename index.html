@@ -190,6 +190,34 @@
           <p class="object-reveal__eyebrow" id="reveal-object"></p>
           <h2 id="reveal-title"></h2>
           <p class="object-reveal__description" id="reveal-description"></p>
+          <section class="spotify-player" id="spotify-player" aria-label="Now playing on Spotify" hidden>
+            <div class="spotify-player__header">
+              <span class="spotify-player__brand">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M5.2 8.8c4.7-1.4 9.9-.9 13.7 1.5M6.2 12.1c3.9-1.1 8.1-.7 11.3 1.3m-10.2 2c3-.8 6.1-.5 8.6 1" />
+                </svg>
+                Spotify
+              </span>
+              <span class="spotify-player__now-playing">Now playing</span>
+            </div>
+            <p class="spotify-player__track">her <span>·</span> JVKE</p>
+            <iframe
+              id="spotify-embed"
+              title="Spotify player for her by JVKE"
+              width="100%"
+              height="152"
+              frameborder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"
+            ></iframe>
+            <a
+              class="spotify-player__fallback"
+              href="https://open.spotify.com/track/6G9YlbU3ByPJQvOFDRdwyM"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Having trouble? Open her on Spotify <span aria-hidden="true">↗</span></a>
+          </section>
           <p class="object-reveal__message" id="reveal-message"></p>
           <button class="object-reveal__return" type="button" autofocus data-content-key="ui.dialogReturn" data-content-fallback="Return to the room">Return to the room</button>
         </div>

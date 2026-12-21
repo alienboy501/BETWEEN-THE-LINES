@@ -89,6 +89,8 @@ const revealObject = document.querySelector("#reveal-object");
 const revealTitle = document.querySelector("#reveal-title");
 const revealDescription = document.querySelector("#reveal-description");
 const revealMessage = document.querySelector("#reveal-message");
+const spotifyPlayer = document.querySelector("#spotify-player");
+const spotifyEmbed = document.querySelector("#spotify-embed");
 const revealReturnButton = document.querySelector(".object-reveal__return");
 const letterJourney = document.querySelector("#letter-journey");
 const letterInvitation = document.querySelector(".letter-invitation");
@@ -111,6 +113,7 @@ const storyState = {
 let objectToReturnTo = null;
 let roomEnvelopeToReturnTo = null;
 let isClosingReveal = false;
+const spotifyEmbedUrl = "https://open.spotify.com/embed/track/6G9YlbU3ByPJQvOFDRdwyM";
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -454,7 +457,11 @@ function openObject(objectId, button) {
     `hiddenMessages.${contentKey}`,
     `[Add a hidden message for ${label} in js/content.js]`,
   );
+  const isMusicBox = objectId === "music-box";
+  spotifyPlayer.hidden = !isMusicBox;
+  objectReveal.classList.toggle("object-reveal--music-box", isMusicBox);
   objectReveal.showModal();
+  if (isMusicBox) spotifyEmbed.src = spotifyEmbedUrl;
 }
 
 function closeObjectReveal() {
@@ -491,6 +498,10 @@ objectReveal.addEventListener("cancel", () => {
 });
 
 objectReveal.addEventListener("close", () => {
+  spotifyEmbed.src = "about:blank";
+  spotifyPlayer.hidden = true;
+  objectReveal.classList.remove("object-reveal--music-box");
+
   const returnTarget = objectToReturnTo;
   objectToReturnTo = null;
   isClosingReveal = false;
