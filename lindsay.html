@@ -10,9 +10,8 @@
     >
     <title>Between the Lines — Christmas for Lindsay</title>
     <link rel="stylesheet" href="css/style.css?v=spotify-player-4">
-    <link rel="stylesheet" href="css/lindsay.css?v=lindsay-player-2">
-    <script src="js/lindsay-content.js?v=lindsay-player-2" defer></script>
-    <script src="js/script.js?v=lindsay-player-2" defer></script>
+    <script src="js/lindsay-content.js?v=lindsay-player-3" defer></script>
+    <script src="js/script.js?v=lindsay-player-3" defer></script>
   </head>
   <body data-experience="lindsay">
     <main class="opening" id="opening">
@@ -199,28 +198,9 @@
                 </svg>
                 Spotify
               </span>
-              <span class="spotify-player__now-playing">Official Spotify player</span>
+              <span class="spotify-player__now-playing">Now playing</span>
             </div>
-            <div class="spotify-player__feature">
-              <div class="spotify-player__artwork">
-                <img id="spotify-artwork" alt="" decoding="async" hidden>
-                <span class="spotify-player__artwork-fallback" id="spotify-artwork-fallback" aria-hidden="true">BTL</span>
-              </div>
-              <div class="spotify-player__track-info">
-                <p class="spotify-player__now-playing">Now playing</p>
-                <h3 class="spotify-player__track-title" id="spotify-track-title"></h3>
-                <p class="spotify-player__track-artist" id="spotify-track-artist"></p>
-                <button class="spotify-player__play-pause" id="spotify-play-pause" type="button" aria-label="Play track" disabled>
-                  <svg class="spotify-player__play-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M8 5.5v13l10-6.5z" />
-                  </svg>
-                  <svg class="spotify-player__pause-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
-                  </svg>
-                  <span id="spotify-play-pause-label">Play</span>
-                </button>
-              </div>
-            </div>
+            <p class="spotify-player__track" id="spotify-track"></p>
             <div class="spotify-player__embed" id="spotify-embed"></div>
             <p class="spotify-player__status" id="spotify-status" role="status" hidden></p>
             <div class="spotify-player__controls" role="group" aria-label="Track progress">
@@ -232,7 +212,7 @@
                 min="0"
                 max="0"
                 value="0"
-                step="1000"
+                step="1"
                 aria-valuetext="Playback duration unavailable"
                 disabled
               >

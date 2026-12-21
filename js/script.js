@@ -94,12 +94,7 @@ const spotifyEmbed = document.querySelector("#spotify-embed");
 const spotifyStatus = document.querySelector("#spotify-status");
 const spotifyProgress = document.querySelector("#spotify-progress");
 const spotifyTime = document.querySelector("#spotify-time");
-const spotifyArtwork = document.querySelector("#spotify-artwork");
-const spotifyArtworkFallback = document.querySelector("#spotify-artwork-fallback");
-const spotifyTrackTitle = document.querySelector("#spotify-track-title");
-const spotifyTrackArtist = document.querySelector("#spotify-track-artist");
-const spotifyPlayPause = document.querySelector("#spotify-play-pause");
-const spotifyPlayPauseLabel = document.querySelector("#spotify-play-pause-label");
+const spotifyTrack = document.querySelector("#spotify-track");
 const spotifyFallbackLink = document.querySelector(".spotify-player__fallback");
 const revealReturnButton = document.querySelector(".object-reveal__return");
 const letterJourney = document.querySelector("#letter-journey");
@@ -113,8 +108,6 @@ const signatureInk = document.querySelector(".signature-ink");
 const endingScene = document.querySelector("#ending-scene");
 const endingEnvelope = document.querySelector(".closing-envelope");
 const endingMessage = document.querySelector(".ending-message");
-const isLindsayExperience = document.body.dataset.experience === "lindsay";
-
 const storyState = {
   currentChapter: "arrival",
   isTransitioning: false,
@@ -133,7 +126,6 @@ let spotifyIframeApi = null;
 let spotifyController = null;
 let isSpotifyApiLoading = false;
 let spotifyDuration = 0;
-let spotifyIsPaused = true;
 let spotifyApiTimeout = null;
 
 function prefersReducedMotion() {
@@ -147,26 +139,8 @@ function formatPlaybackTime(milliseconds) {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
-function updateSpotifyPlayPause() {
-  if (!spotifyPlayPause) return;
-
-  const action = spotifyIsPaused ? "Play" : "Pause";
-  spotifyPlayPause.disabled = !spotifyController;
-  spotifyPlayPause.setAttribute("aria-pressed", String(!spotifyIsPaused));
-  spotifyPlayPause.setAttribute(
-    "aria-label",
-    `${action} ${getContentText("interactiveObjects.musicBox.title", "track")}`,
-  );
-  spotifyPlayPauseLabel.textContent = action;
-}
-
-function updateSpotifyPlayback({ duration, position, isPaused }) {
+function updateSpotifyPlayback({ duration, position }) {
   if (!spotifyController) return;
-
-  if (typeof isPaused === "boolean") {
-    spotifyIsPaused = isPaused;
-    updateSpotifyPlayPause();
-  }
 
   if (Number.isFinite(duration) && duration > 0) {
     spotifyDuration = duration;
@@ -201,8 +175,6 @@ function resetSpotifyPlayback() {
   spotifyProgress.style.setProperty("--progress", "0%");
   spotifyProgress.setAttribute("aria-valuetext", "Playback duration unavailable");
   spotifyTime.textContent = "--:-- / --:--";
-  spotifyIsPaused = true;
-  updateSpotifyPlayPause();
 }
 
 function createSpotifyController() {
@@ -238,7 +210,6 @@ function createSpotifyController() {
       controller.addListener("ready", () => {
         if (spotifyController !== controller) return;
         spotifyStatus.hidden = true;
-        updateSpotifyPlayPause();
       });
       controller.addListener("playback_update", (event) => {
         if (spotifyController !== controller) return;
@@ -277,18 +248,15 @@ function loadSpotifyPlayer() {
     isSpotifyApiLoading = false;
     spotifyStatus.textContent = "The embedded player could not load. Open the track on Spotify instead.";
     spotifyStatus.hidden = false;
-    updateSpotifyPlayPause();
   }, { once: true });
   document.head.append(apiScript);
-  if (isLindsayExperience) {
-    spotifyApiTimeout = window.setTimeout(() => {
-      if (spotifyIframeApi || !isSpotifyApiLoading) return;
+  spotifyApiTimeout = window.setTimeout(() => {
+    if (spotifyIframeApi || !isSpotifyApiLoading) return;
 
-      isSpotifyApiLoading = false;
-      spotifyStatus.textContent = "Spotify is taking too long to load. Open the track on Spotify instead.";
-      spotifyStatus.hidden = false;
-    }, 12000);
-  }
+    isSpotifyApiLoading = false;
+    spotifyStatus.textContent = "Spotify is taking too long to load. Open the track on Spotify instead.";
+    spotifyStatus.hidden = false;
+  }, 12000);
 }
 
 function transitionToChapter(chapterId) {
@@ -634,34 +602,24 @@ function openObject(objectId, button) {
   objectReveal.classList.toggle("object-reveal--music-box", isMusicBox);
   if (isMusicBox) {
     const trackTitle = getContentText(
-      "interactiveObjects.musicBox.title",
-      "Track",
+      "interactiveObjects.musicBox.spotify.title",
+      "her",
     );
     const trackArtist = getContentText(
-      "interactiveObjects.musicBox.description",
-      "Artist",
+      "interactiveObjects.musicBox.spotify.artist",
+      "JVKE",
     );
-    const coverUrl = findContentValue("interactiveObjects.musicBox.spotify.coverUrl");
     const trackUrl = getContentText(
       "interactiveObjects.musicBox.spotify.trackUrl",
       "https://open.spotify.com/track/6G9YlbU3ByPJQvOFDRdwyM",
     );
 
-    if (spotifyTrackTitle) spotifyTrackTitle.textContent = trackTitle;
-    if (spotifyTrackArtist) spotifyTrackArtist.textContent = trackArtist;
+    spotifyTrack.replaceChildren(
+      document.createTextNode(`${trackTitle} `),
+      Object.assign(document.createElement("span"), { textContent: "·" }),
+      document.createTextNode(` ${trackArtist}`),
+    );
     if (spotifyFallbackLink) spotifyFallbackLink.href = trackUrl;
-    if (spotifyArtwork) {
-      spotifyArtwork.removeAttribute("src");
-      spotifyArtwork.alt = `Cover art for ${trackTitle} by ${trackArtist}`;
-      const hasCover = typeof coverUrl === "string" && Boolean(coverUrl.trim());
-      spotifyArtwork.hidden = !hasCover;
-      if (spotifyArtworkFallback) spotifyArtworkFallback.hidden = Boolean(hasCover);
-      if (hasCover) spotifyArtwork.src = coverUrl;
-    }
-    if (spotifyPlayPause) {
-      spotifyIsPaused = true;
-      updateSpotifyPlayPause();
-    }
   }
   objectReveal.showModal();
   if (isMusicBox) loadSpotifyPlayer();
@@ -712,11 +670,6 @@ objectReveal.addEventListener("close", () => {
   resetSpotifyPlayback();
   spotifyStatus.hidden = true;
   spotifyPlayer.hidden = true;
-  if (spotifyArtwork) {
-    spotifyArtwork.removeAttribute("src");
-    spotifyArtwork.hidden = true;
-  }
-  if (spotifyArtworkFallback) spotifyArtworkFallback.hidden = true;
   objectReveal.classList.remove("object-reveal--music-box");
 
   const returnTarget = objectToReturnTo;
@@ -750,28 +703,9 @@ spotifyProgress.addEventListener("input", () => {
 spotifyProgress.addEventListener("change", () => {
   if (spotifyController && spotifyDuration) {
     const position = Number(spotifyProgress.value);
-    spotifyController.seek(isLindsayExperience ? Math.round(position / 1000) : position);
+    spotifyController.seek(Math.round(position / 1000));
   }
 });
-
-if (spotifyPlayPause) {
-  spotifyPlayPause.addEventListener("click", () => {
-    if (!spotifyController) return;
-
-    if (spotifyIsPaused) {
-      spotifyController.resume();
-    } else {
-      spotifyController.pause();
-    }
-  });
-}
-
-if (spotifyArtwork) {
-  spotifyArtwork.addEventListener("error", () => {
-    spotifyArtwork.hidden = true;
-    if (spotifyArtworkFallback) spotifyArtworkFallback.hidden = false;
-  });
-}
 
 objectReveal.addEventListener("click", (event) => {
   if (event.target === objectReveal) closeObjectReveal();

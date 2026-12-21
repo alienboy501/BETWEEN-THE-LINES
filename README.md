@@ -20,8 +20,7 @@ There are no third-party runtime dependencies or downloaded fonts. Typography us
 .
 ├── index.html       # Page structure and scene markup
 ├── css/
-│   ├── style.css    # Shared visual design, animation, and responsive styles
-│   └── lindsay.css  # Lindsay-only music-box presentation
+│   └── style.css    # Shared visual design, animation, and responsive styles
 ├── lindsay.html     # Separate Lindsay experience; the root page remains Dinah's
 ├── js/
 │   ├── content.js   # Dinah story copy, labels, and chapter data
@@ -85,7 +84,7 @@ The implemented visitor path is:
 4. **The Signature:** Continuing from the end of the letter transitions to the final message and animated SVG signature.
 5. **The Ending:** After the signature completes, the paper folds into a closing envelope, a wax seal appears, and a short final message settles into the dark atmosphere.
 
-The root experience belongs to Dinah and uses its Spotify configuration in `js/content.js`. Lindsay’s separate `/lindsay.html` experience loads its own copy in `js/lindsay-content.js` and page-specific music-box styles in `css/lindsay.css`. Its music box uses Spotify’s official iFrame player for “As It Was” by Harry Styles, Spotify-provided artwork, a synchronized play/pause control, and a seek bar. Duration and position come only from Spotify playback events; the seek bar remains unavailable until those values are provided. No licensed full-length audio file is bundled, so **Listen to the full track on Spotify** is the full-track route when available. Closing the dialog unloads the embed and restores focus.
+The root experience belongs to Dinah and uses its Spotify configuration in `js/content.js`. Lindsay’s separate `/lindsay.html` experience loads her track details from `js/lindsay-content.js`. Both pages use the same Spotify iFrame player, layout, responsive styling, progress display, and seek behavior; Spotify supplies its own playback controls and the selected track’s artwork. Duration and position come only from Spotify playback events. Spotify currently provides a short preview for Lindsay’s track, and no licensed full-length audio file is bundled, so **Listen to the full track on Spotify** is the full-track route when available. Closing the dialog unloads the embed and restores focus.
 
 The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does not currently have a rendered scene or a navigation path. It is not part of the visitor flow.
 
@@ -94,7 +93,7 @@ The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does
 | Feature | File(s) | Notes |
 | --- | --- | --- |
 | Christmas letter and music-box wording | `js/content.js` | Update the existing content values. Keep the letter wording and paragraph order intentional. |
-| Lindsay experience and music details | `lindsay.html`, `js/lindsay-content.js`, `css/lindsay.css` | The separate Lindsay page uses Lindsay-specific copy and scoped music-box styling. The root `index.html` remains Dinah's experience. |
+| Lindsay experience and music details | `lindsay.html`, `js/lindsay-content.js` | The separate Lindsay page uses Lindsay-specific copy and Spotify track configuration with the shared music-player presentation. The root `index.html` remains Dinah's experience. |
 | Opening and chapter copy, labels, and status messages | `js/content.js` | Text and accessible labels are keyed under `opening`, `chapters`, `interactiveObjects`, `hiddenMessages`, and `ui`. |
 | Page structure and scene markup | `index.html` | Contains the opening, room, letter, signature, and music-box dialog. Keep IDs referenced by JavaScript and ARIA attributes consistent. |
 | Snow, distant lights, fireplace glow, and room artwork styling | `css/style.css` | The atmospheric layers and CSS keyframes are near the start of the stylesheet; the room scene and object styles follow. Room illustrations are inline SVG in `index.html`. |
