@@ -12,7 +12,7 @@ The site is built as a static website. It has no server-side application, packag
 - Inline SVG for the room illustrations and the drawn signature.
 - Native browser APIs, including the HTML dialog, focus management, and reduced-motion preference detection.
 
-There are no third-party runtime dependencies, downloaded fonts, or external image assets. Typography uses system-font fallbacks. Spotify’s official iFrame API is loaded on demand when the music box is opened.
+There are no third-party runtime dependencies or downloaded fonts. Typography uses system-font fallbacks. Spotify’s official iFrame API and track artwork are loaded on demand when the music box is opened.
 
 ## Project structure
 
@@ -20,9 +20,12 @@ There are no third-party runtime dependencies, downloaded fonts, or external ima
 .
 ├── index.html       # Page structure and scene markup
 ├── css/
-│   └── style.css    # Visual design, animation, and responsive styles
+│   ├── style.css    # Shared visual design, animation, and responsive styles
+│   └── lindsay.css  # Lindsay-only music-box presentation
+├── lindsay.html     # Separate Lindsay experience; the root page remains Dinah's
 ├── js/
-│   ├── content.js   # Editable story copy, labels, and chapter data
+│   ├── content.js   # Dinah story copy, labels, and chapter data
+│   ├── lindsay-content.js # Lindsay story copy and Spotify track configuration
 │   └── script.js    # Content rendering and interaction/state logic
 ├── .gitignore       # Common local and generated files excluded from Git
 └── README.md        # Project and maintenance documentation
@@ -54,6 +57,7 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000/> in a browser. Stop the server with `Ctrl+C`.
+The separate Lindsay experience is at <http://localhost:8000/lindsay.html>.
 
 Alternatively, open `index.html` directly. Serving over HTTP is recommended because it more closely matches the deployed website.
 
@@ -81,7 +85,7 @@ The implemented visitor path is:
 4. **The Signature:** Continuing from the end of the letter transitions to the final message and animated SVG signature.
 5. **The Ending:** After the signature completes, the paper folds into a closing envelope, a wax seal appears, and a short final message settles into the dark atmosphere.
 
-The music box opens a native modal dialog with Spotify’s official iFrame player for “her” by JVKE. Spotify’s own player provides play/pause; the seek bar and displayed timing use the position and duration reported by Spotify’s iFrame API, and remain unavailable until Spotify provides them. Playback requires visitor input, and full-track availability depends on Spotify. A direct Spotify link provides full-track listening where available. Closing the dialog unloads the embed to stop playback; focus returns to the object that opened it.
+The root experience belongs to Dinah and uses its Spotify configuration in `js/content.js`. Lindsay’s separate `/lindsay.html` experience loads its own copy in `js/lindsay-content.js` and page-specific music-box styles in `css/lindsay.css`. Its music box uses Spotify’s official iFrame player for “As It Was” by Harry Styles, Spotify-provided artwork, a synchronized play/pause control, and a seek bar. Duration and position come only from Spotify playback events; the seek bar remains unavailable until those values are provided. No licensed full-length audio file is bundled, so **Listen to the full track on Spotify** is the full-track route when available. Closing the dialog unloads the embed and restores focus.
 
 The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does not currently have a rendered scene or a navigation path. It is not part of the visitor flow.
 
@@ -90,6 +94,7 @@ The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does
 | Feature | File(s) | Notes |
 | --- | --- | --- |
 | Christmas letter and music-box wording | `js/content.js` | Update the existing content values. Keep the letter wording and paragraph order intentional. |
+| Lindsay experience and music details | `lindsay.html`, `js/lindsay-content.js`, `css/lindsay.css` | The separate Lindsay page uses Lindsay-specific copy and scoped music-box styling. The root `index.html` remains Dinah's experience. |
 | Opening and chapter copy, labels, and status messages | `js/content.js` | Text and accessible labels are keyed under `opening`, `chapters`, `interactiveObjects`, `hiddenMessages`, and `ui`. |
 | Page structure and scene markup | `index.html` | Contains the opening, room, letter, signature, and music-box dialog. Keep IDs referenced by JavaScript and ARIA attributes consistent. |
 | Snow, distant lights, fireplace glow, and room artwork styling | `css/style.css` | The atmospheric layers and CSS keyframes are near the start of the stylesheet; the room scene and object styles follow. Room illustrations are inline SVG in `index.html`. |

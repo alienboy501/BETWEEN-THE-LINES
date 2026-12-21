@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101014">
+    <meta
+      name="description"
+      content="Between the Lines — a Christmas letter and music box for Lindsay."
+    >
+    <title>Between the Lines — Christmas for Lindsay</title>
+    <link rel="stylesheet" href="css/style.css?v=spotify-player-4">
+    <link rel="stylesheet" href="css/lindsay.css?v=lindsay-player-2">
+    <script src="js/lindsay-content.js?v=lindsay-player-2" defer></script>
+    <script src="js/script.js?v=lindsay-player-2" defer></script>
+  </head>
+  <body data-experience="lindsay">
+    <main class="opening" id="opening">
+      <div class="atmosphere" aria-hidden="true">
+        <div class="distant-lights"></div>
+        <div class="snow snow--near"></div>
+        <div class="snow snow--far"></div>
+        <div class="horizon"></div>
+      </div>
+
+      <header class="masthead">
+        <a class="wordmark" href="#opening" aria-label="Between the Lines, home" data-content-aria-label="ui.homeLabel">
+          <span class="wordmark__rule"></span>
+          <span>BTL</span>
+        </a>
+        <p class="edition"><span data-content-key="site.edition" data-content-fallback="A Christmas story">A Christmas story</span> <span>·</span> <span data-content-key="site.year" data-content-fallback="2026">2026</span></p>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow"><span></span> <span data-content-key="opening.recipientLine" data-content-fallback="For {recipientName}">For the ones who feel like home</span></p>
+        <h1 id="page-title">BETWEEN<br><span>THE LINES</span></h1>
+        <p class="tagline"><span data-content-key="opening.taglineLead" data-content-fallback="Some friendships make the">Some friendships make the</span><br class="mobile-break"> <span data-content-key="opening.taglineEnd" data-content-fallback="coldest nights warmer.">coldest nights warmer.</span></p>
+        <p class="intro"><span data-content-key="opening.messageLead" data-content-fallback="[Add an opening message in js/content.js]">Somewhere, the last snow of the year is falling.</span><br class="desktop-break"> <span data-content-key="opening.messageFollowup" data-content-fallback="[Add an opening message in js/content.js]">There’s a little something waiting for you inside.</span></p>
+        <button class="enter-button" type="button" aria-describedby="arrival-status">
+          <span class="enter-button__text" data-content-key="ui.enter" data-content-fallback="Enter">Enter</span>
+          <span class="enter-button__arrow" aria-hidden="true">↗</span>
+        </button>
+      </section>
+
+      <p class="footnote" data-content-key="opening.footnote" data-content-fallback="[Add an opening footnote in js/content.js]">A small thing, for someone important.</p>
+      <p class="arrival-note" aria-hidden="true" data-content-key="opening.arrivalNote" data-content-fallback="You made it.">You made it.</p>
+      <p class="sr-only" id="arrival-status" role="status" aria-live="polite"></p>
+
+      <section class="chapter chapter--little-things" id="little-things" aria-labelledby="chapter-title" hidden>
+        <header class="chapter-header">
+          <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
+          <p class="chapter-marker"><span id="chapter-number" data-content-key="chapters.littleThings.number" data-content-fallback="02">02</span> <span>—</span> <span id="chapter-name" data-content-key="chapters.littleThings.title" data-content-fallback="The Little Things">The Little Things</span></p>
+        </header>
+
+        <div class="chapter-layout">
+          <div class="chapter-copy">
+            <p class="chapter-eyebrow" data-content-key="chapters.littleThings.eyebrow" data-content-fallback="A closer look">A closer look</p>
+            <h2 id="chapter-title" tabindex="-1" data-content-key="chapters.littleThings.heading" data-content-fallback="[Add a chapter heading in js/content.js]">The smallest things tend to keep the longest stories.</h2>
+            <p class="chapter-intro" data-content-key="chapters.littleThings.introduction" data-content-fallback="[Add an introduction in js/content.js]">Beyond the frost, a quiet room keeps its own kind of company. Take a moment to look around.</p>
+            <p class="chapter-instruction" data-content-key="chapters.littleThings.instruction" data-content-fallback="[Add an instruction in js/content.js]">The envelope and music box are waiting to be opened.</p>
+          </div>
+
+          <div class="room-scene" role="group" aria-label="A little Christmas room. Explore the envelope or music box." data-content-aria-label="chapters.littleThings.sceneLabel">
+            <div class="room-window" aria-hidden="true">
+              <span class="room-window__snow"></span>
+              <span class="room-window__glow"></span>
+            </div>
+            <div class="room-tree" aria-hidden="true">
+              <svg viewBox="0 0 200 300">
+                <path class="tree-star" d="m100 3 6 13 14 1-10 9 3 14-13-7-13 7 3-14-10-9 14-1z" />
+                <path d="M100 31 54 93h92zM100 67 34 158h132zM100 111 15 229h170z" fill="#183d32" />
+                <path d="M92 218h16v48H92z" fill="#50352b" />
+                <circle class="tree-light" cx="98" cy="89" r="3" />
+                <circle class="tree-light" cx="71" cy="143" r="3" />
+                <circle class="tree-light" cx="126" cy="154" r="3" />
+                <circle class="tree-light" cx="98" cy="194" r="3" />
+                <circle class="tree-light" cx="146" cy="205" r="3" />
+                <circle class="tree-light" cx="48" cy="204" r="3" />
+              </svg>
+            </div>
+            <div class="room-fireplace" aria-hidden="true">
+              <span class="room-fireplace__mantel"></span>
+              <span class="room-fireplace__opening">
+                <svg viewBox="0 0 100 100">
+                  <path d="M50 91C23 91 23 69 37 51c-1 13 8 15 9 2 2-17 20-25 16-43 24 24 12 38 24 53 13 17 1 28-36 28Z" />
+                  <path d="M51 88c-14 0-14-12-5-22 0 8 5 8 6 0 1-9 9-14 8-21 13 14 3 21 9 30 5 8-1 13-18 13Z" />
+                </svg>
+              </span>
+            </div>
+            <div class="writing-desk" aria-hidden="true"></div>
+            <button class="room-object room-object--envelope" type="button" data-object="envelope" aria-expanded="false" aria-controls="christmas-letter" aria-label="Read the Christmas letter" data-content-aria-label="interactiveObjects.envelope.accessibleLabel">
+              <svg viewBox="0 0 100 72" aria-hidden="true">
+                <path d="M8 12h84v52H8zM9 14l41 31 41-31M9 62l29-24m53 24L62 38" />
+              </svg>
+              <span data-content-key="interactiveObjects.envelope.label" data-content-fallback="Envelope">Envelope</span>
+            </button>
+            <button class="room-object room-object--music-box" type="button" data-object="music-box" aria-haspopup="dialog" aria-expanded="false" aria-controls="object-reveal" aria-label="Open the music box" data-content-aria-label="interactiveObjects.musicBox.accessibleLabel">
+              <svg viewBox="0 0 100 82" aria-hidden="true">
+                <path d="M13 32h74v41H13zM13 32l13-18h48l13 18M26 14l10 18m38-18L64 32" />
+                <path d="M27 73V61a23 23 0 0 1 46 0v12M50 39v9m-4-4h8" />
+                <circle cx="50" cy="59" r="7" />
+              </svg>
+              <span data-content-key="interactiveObjects.musicBox.label" data-content-fallback="Music box">Music box</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--letter" id="christmas-letter" aria-labelledby="letter-chapter-title" hidden>
+        <header class="chapter-header">
+          <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
+          <p class="chapter-marker"><span id="letter-chapter-number" data-content-key="chapters.christmasLetter.number" data-content-fallback="05">05</span> <span>—</span> <span id="letter-chapter-name" data-content-key="chapters.christmasLetter.title" data-content-fallback="The Christmas Letter">Christmas Letter</span></p>
+        </header>
+
+        <h2 class="sr-only" id="letter-chapter-title" data-content-key="chapters.christmasLetter.screenTitle" data-content-fallback="The Christmas Letter">The Christmas Letter</h2>
+
+        <div class="letter-journey" id="letter-journey">
+          <p class="letter-invitation" data-content-key="chapters.christmasLetter.invitation" data-content-fallback="[Add a letter invitation in js/content.js]">Some words deserve a little ceremony.</p>
+          <button class="sealed-envelope" type="button" aria-expanded="false" aria-controls="christmas-letter-paper" aria-label="Open the sealed Christmas letter" data-content-aria-label="ui.openSeal">
+            <span class="sealed-envelope__body" aria-hidden="true"></span>
+            <span class="sealed-envelope__flap" aria-hidden="true"></span>
+            <span class="sealed-envelope__wax" aria-hidden="true">✶</span>
+            <span class="sealed-envelope__instruction" data-content-key="ui.sealInstruction" data-content-fallback="Press the seal to open">Press the seal to open</span>
+          </button>
+
+          <article class="letter-paper" id="christmas-letter-paper" aria-labelledby="letter-page-title" hidden tabindex="-1">
+            <span class="letter-paper__sprig" aria-hidden="true">✦</span>
+            <p class="letter-paper__edition" data-content-key="chapters.christmasLetter.edition" data-content-fallback="Christmas · 2026">Christmas · 2026</p>
+            <h3 class="sr-only" id="letter-page-title" data-content-key="chapters.christmasLetter.screenTitle" data-content-fallback="The Christmas Letter">A Christmas letter</h3>
+            <p class="letter-greeting" data-content-key="chapters.christmasLetter.greeting" data-content-fallback="Dear Lindsay,"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.opening" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.appreciation" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.days" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.wishes" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.encouragement" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.hope" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.briefClosing" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.thanks" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-main-message" data-content-key="chapters.christmasLetter.body.christmas" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-closing" data-content-key="chapters.christmasLetter.body.story" data-content-fallback="[Add the approved letter in js/content.js]"></p>
+            <p class="letter-signature" data-content-key="chapters.christmasLetter.closingSignature" data-content-fallback="With warmth,"></p>
+            <p class="letter-sender" data-content-key="chapters.christmasLetter.closingSender" data-content-fallback="Someone who's glad your story crossed his."></p>
+          </article>
+        </div>
+
+        <footer class="letter-footer">
+          <div class="letter-actions">
+            <button class="letter-return" type="button" data-content-key="ui.letterReturn" data-content-fallback="Back to the room">Back to the room</button>
+            <button class="letter-continue" type="button" aria-controls="signature" disabled>
+              <span data-content-key="ui.letterContinue" data-content-fallback="Continue to The Signature">Continue to The Signature</span> <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </footer>
+      </section>
+
+      <section class="signature-scene" id="signature" aria-labelledby="signature-message" hidden inert>
+        <div class="signature-light" aria-hidden="true"></div>
+        <header class="signature-header">
+          <p class="chapter-wordmark"><span class="wordmark__rule"></span> BTL</p>
+          <p class="chapter-marker"><span id="signature-chapter-number" data-content-key="chapters.signature.number" data-content-fallback="06">06</span> <span>—</span> <span id="signature-chapter-name" data-content-key="chapters.signature.title" data-content-fallback="The Signature">The Signature</span></p>
+        </header>
+
+        <div class="signature-stage">
+          <article class="signature-letter" tabindex="-1" aria-labelledby="signature-message">
+            <p class="signature-letter__message" id="signature-message" data-content-key="chapters.signature.closingMessage" data-content-fallback="Perhaps someday, you'll understand everything I left between the lines.">Perhaps someday, you'll understand everything I left between the lines.</p>
+            <svg class="signature-ink" viewBox="0 0 300 170" role="img" aria-labelledby="signature-ink-title">
+              <title id="signature-ink-title">Gerryl</title>
+              <path class="signature-ink__shadow" d="M37 91C34 74 47 57 65 54C83 51 98 63 98 78C98 92 87 102 75 100C62 98 59 84 69 78C78 72 91 78 98 89C106 102 100 120 91 133C82 146 68 145 65 136C62 127 77 123 89 113C103 102 110 83 119 79C128 75 126 91 124 100C129 89 140 79 149 80C157 81 153 94 147 99C154 89 165 79 174 81C182 83 177 95 171 100C179 89 190 80 199 82C207 84 202 96 196 101C205 96 214 85 217 74C220 65 217 61 212 66C205 74 201 101 194 116C189 127 182 130 177 125C173 121 179 116 187 117C200 118 214 105 222 88C228 75 226 66 221 66C214 66 211 83 212 96C213 107 224 106 237 97C249 89 258 82 266 84C274 86 270 97 263 102" aria-hidden="true" />
+              <path pathLength="1" d="M37 91C34 74 47 57 65 54C83 51 98 63 98 78C98 92 87 102 75 100C62 98 59 84 69 78C78 72 91 78 98 89C106 102 100 120 91 133C82 146 68 145 65 136C62 127 77 123 89 113C103 102 110 83 119 79C128 75 126 91 124 100C129 89 140 79 149 80C157 81 153 94 147 99C154 89 165 79 174 81C182 83 177 95 171 100C179 89 190 80 199 82C207 84 202 96 196 101C205 96 214 85 217 74C220 65 217 61 212 66C205 74 201 101 194 116C189 127 182 130 177 125C173 121 179 116 187 117C200 118 214 105 222 88C228 75 226 66 221 66C214 66 211 83 212 96C213 107 224 106 237 97C249 89 258 82 266 84C274 86 270 97 263 102" />
+            </svg>
+          </article>
+        </div>
+      </section>
+
+      <section class="ending-scene" id="ending-scene" aria-labelledby="ending-message" hidden inert>
+        <div class="ending-particles" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="closing-envelope" aria-hidden="true">
+          <span class="closing-envelope__body"></span>
+          <span class="closing-envelope__flap"></span>
+          <span class="closing-envelope__seal">✶</span>
+        </div>
+        <p class="ending-message" id="ending-message" data-content-key="chapters.signature.finalMessage" data-content-fallback="Until our stories meet again.">Until our stories meet again.</p>
+      </section>
+
+      <dialog class="object-reveal" id="object-reveal" aria-labelledby="reveal-title" aria-describedby="reveal-description">
+        <div class="object-reveal__content">
+          <p class="object-reveal__eyebrow sr-only" id="reveal-object"></p>
+          <h2 class="sr-only" id="reveal-title"></h2>
+          <p class="object-reveal__description sr-only" id="reveal-description"></p>
+          <section class="spotify-player" id="spotify-player" aria-label="Now playing on Spotify" hidden>
+            <div class="spotify-player__header">
+              <span class="spotify-player__brand">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="12" />
+                  <path d="M5.2 8.8c4.7-1.4 9.9-.9 13.7 1.5M6.2 12.1c3.9-1.1 8.1-.7 11.3 1.3m-10.2 2c3-.8 6.1-.5 8.6 1" />
+                </svg>
+                Spotify
+              </span>
+              <span class="spotify-player__now-playing">Official Spotify player</span>
+            </div>
+            <div class="spotify-player__feature">
+              <div class="spotify-player__artwork">
+                <img id="spotify-artwork" alt="" decoding="async" hidden>
+                <span class="spotify-player__artwork-fallback" id="spotify-artwork-fallback" aria-hidden="true">BTL</span>
+              </div>
+              <div class="spotify-player__track-info">
+                <p class="spotify-player__now-playing">Now playing</p>
+                <h3 class="spotify-player__track-title" id="spotify-track-title"></h3>
+                <p class="spotify-player__track-artist" id="spotify-track-artist"></p>
+                <button class="spotify-player__play-pause" id="spotify-play-pause" type="button" aria-label="Play track" disabled>
+                  <svg class="spotify-player__play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.5v13l10-6.5z" />
+                  </svg>
+                  <svg class="spotify-player__pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 5h4v14H7zm6 0h4v14h-4z" />
+                  </svg>
+                  <span id="spotify-play-pause-label">Play</span>
+                </button>
+              </div>
+            </div>
+            <div class="spotify-player__embed" id="spotify-embed"></div>
+            <p class="spotify-player__status" id="spotify-status" role="status" hidden></p>
+            <div class="spotify-player__controls" role="group" aria-label="Track progress">
+              <label class="sr-only" for="spotify-progress">Track progress</label>
+              <input
+                class="spotify-player__progress"
+                id="spotify-progress"
+                type="range"
+                min="0"
+                max="0"
+                value="0"
+                step="1000"
+                aria-valuetext="Playback duration unavailable"
+                disabled
+              >
+              <span class="spotify-player__time" id="spotify-time" aria-live="off">--:-- / --:--</span>
+            </div>
+            <a
+              class="spotify-player__fallback"
+              href="https://open.spotify.com/track/4LRPiXqCikLlN15c3yImP7"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Listen to the full track on Spotify <span aria-hidden="true">↗</span></a>
+          </section>
+          <p class="object-reveal__message" id="reveal-message"></p>
+          <button class="object-reveal__return" type="button" autofocus data-content-key="ui.dialogReturn" data-content-fallback="Return to the room">Return to the room</button>
+        </div>
+      </dialog>
+
+      <span class="frame frame--top" aria-hidden="true"></span>
+      <span class="frame frame--bottom" aria-hidden="true"></span>
+    </main>
+  </body>
+</html>
