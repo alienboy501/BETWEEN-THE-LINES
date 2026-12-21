@@ -202,21 +202,36 @@
               <span class="spotify-player__now-playing">Now playing</span>
             </div>
             <p class="spotify-player__track">her <span>·</span> JVKE</p>
-            <iframe
-              id="spotify-embed"
-              title="Spotify player for her by JVKE"
-              width="100%"
-              height="152"
-              frameborder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-            ></iframe>
+            <div class="spotify-player__embed" id="spotify-embed"></div>
+            <p class="spotify-player__status" id="spotify-status" role="status" hidden></p>
+            <div class="spotify-player__controls" role="group" aria-label="Playback controls">
+              <button
+                class="spotify-player__toggle"
+                id="spotify-play-toggle"
+                type="button"
+                aria-label="Play her by JVKE"
+                disabled
+              >Play</button>
+              <label class="sr-only" for="spotify-progress">Track progress</label>
+              <input
+                class="spotify-player__progress"
+                id="spotify-progress"
+                type="range"
+                min="0"
+                max="0"
+                value="0"
+                step="1"
+                aria-valuetext="Playback duration unavailable"
+                disabled
+              >
+              <span class="spotify-player__time" id="spotify-time" aria-live="off">--:-- / --:--</span>
+            </div>
             <a
               class="spotify-player__fallback"
               href="https://open.spotify.com/track/6G9YlbU3ByPJQvOFDRdwyM"
               target="_blank"
               rel="noopener noreferrer"
-            >Having trouble? Open her on Spotify <span aria-hidden="true">↗</span></a>
+            >Listen to the full track on Spotify <span aria-hidden="true">↗</span></a>
           </section>
           <p class="object-reveal__message" id="reveal-message"></p>
           <button class="object-reveal__return" type="button" autofocus data-content-key="ui.dialogReturn" data-content-fallback="Return to the room">Return to the room</button>

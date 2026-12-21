@@ -91,6 +91,10 @@ const revealDescription = document.querySelector("#reveal-description");
 const revealMessage = document.querySelector("#reveal-message");
 const spotifyPlayer = document.querySelector("#spotify-player");
 const spotifyEmbed = document.querySelector("#spotify-embed");
+const spotifyStatus = document.querySelector("#spotify-status");
+const spotifyPlayToggle = document.querySelector("#spotify-play-toggle");
+const spotifyProgress = document.querySelector("#spotify-progress");
+const spotifyTime = document.querySelector("#spotify-time");
 const revealReturnButton = document.querySelector(".object-reveal__return");
 const letterJourney = document.querySelector("#letter-journey");
 const letterInvitation = document.querySelector(".letter-invitation");
@@ -113,10 +117,143 @@ const storyState = {
 let objectToReturnTo = null;
 let roomEnvelopeToReturnTo = null;
 let isClosingReveal = false;
-const spotifyEmbedUrl = "https://open.spotify.com/embed/track/6G9YlbU3ByPJQvOFDRdwyM";
+const spotifyTrackUri = "spotify:track:6G9YlbU3ByPJQvOFDRdwyM";
+const spotifyIframeApiUrl = "https://open.spotify.com/embed/iframe-api/v1";
+let spotifyIframeApi = null;
+let spotifyController = null;
+let isSpotifyApiLoading = false;
+let spotifyDuration = 0;
+let isSpotifyPlaying = false;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function formatPlaybackTime(milliseconds) {
+  const totalSeconds = Math.floor(milliseconds / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+}
+
+function updateSpotifyPlayback({ duration, position, isPaused }) {
+  if (!spotifyController) return;
+
+  if (Number.isFinite(duration) && duration > 0) {
+    spotifyDuration = duration;
+    spotifyProgress.max = String(duration);
+    spotifyProgress.disabled = false;
+  }
+
+  const safePosition = Number.isFinite(position)
+    ? Math.max(0, Math.min(position, spotifyDuration))
+    : 0;
+  spotifyProgress.value = String(safePosition);
+  spotifyProgress.style.setProperty(
+    "--progress",
+    `${spotifyDuration ? (safePosition / spotifyDuration) * 100 : 0}%`,
+  );
+  spotifyTime.textContent = spotifyDuration
+    ? `${formatPlaybackTime(safePosition)} / ${formatPlaybackTime(spotifyDuration)}`
+    : "--:-- / --:--";
+  spotifyProgress.setAttribute(
+    "aria-valuetext",
+    spotifyDuration
+      ? `${formatPlaybackTime(safePosition)} of ${formatPlaybackTime(spotifyDuration)}`
+      : "Playback duration unavailable",
+  );
+
+  if (typeof isPaused === "boolean") {
+    isSpotifyPlaying = !isPaused;
+    spotifyPlayToggle.textContent = isSpotifyPlaying ? "Pause" : "Play";
+    spotifyPlayToggle.setAttribute(
+      "aria-label",
+      `${isSpotifyPlaying ? "Pause" : "Play"} her by JVKE`,
+    );
+  }
+}
+
+function resetSpotifyPlayback() {
+  spotifyDuration = 0;
+  isSpotifyPlaying = false;
+  spotifyProgress.max = "0";
+  spotifyProgress.value = "0";
+  spotifyProgress.disabled = true;
+  spotifyProgress.style.setProperty("--progress", "0%");
+  spotifyProgress.setAttribute("aria-valuetext", "Playback duration unavailable");
+  spotifyTime.textContent = "--:-- / --:--";
+  spotifyPlayToggle.disabled = true;
+  spotifyPlayToggle.textContent = "Play";
+  spotifyPlayToggle.setAttribute("aria-label", "Play her by JVKE");
+}
+
+function createSpotifyController() {
+  if (
+    !spotifyIframeApi
+    || spotifyController
+    || !objectReveal.open
+    || objectToReturnTo?.dataset.object !== "music-box"
+  ) {
+    return;
+  }
+
+  const controllerTarget = document.createElement("div");
+  spotifyEmbed.replaceChildren(controllerTarget);
+  spotifyIframeApi.createController(
+    controllerTarget,
+    { uri: spotifyTrackUri, width: "100%", height: 152 },
+    (controller) => {
+      if (!objectReveal.open || objectToReturnTo?.dataset.object !== "music-box") {
+        controller.pause();
+        controller.destroy();
+        return;
+      }
+
+      spotifyController = controller;
+      spotifyEmbed.querySelector("iframe")?.setAttribute(
+        "title",
+        "Spotify player for her by JVKE",
+      );
+      controller.addListener("ready", () => {
+        if (spotifyController !== controller) return;
+        spotifyPlayToggle.disabled = false;
+        spotifyStatus.hidden = true;
+      });
+      controller.addListener("playback_update", (event) => {
+        if (spotifyController !== controller) return;
+        updateSpotifyPlayback(event.data);
+      });
+    },
+  );
+}
+
+function loadSpotifyPlayer() {
+  resetSpotifyPlayback();
+  spotifyStatus.textContent = "Loading Spotify player…";
+  spotifyStatus.hidden = false;
+
+  if (spotifyIframeApi) {
+    createSpotifyController();
+    return;
+  }
+  if (isSpotifyApiLoading) return;
+
+  isSpotifyApiLoading = true;
+  window.onSpotifyIframeApiReady = (iframeApi) => {
+    spotifyIframeApi = iframeApi;
+    isSpotifyApiLoading = false;
+    createSpotifyController();
+  };
+
+  const apiScript = document.createElement("script");
+  apiScript.src = spotifyIframeApiUrl;
+  apiScript.async = true;
+  apiScript.addEventListener("error", () => {
+    isSpotifyApiLoading = false;
+    spotifyStatus.textContent = "The embedded player could not load. Open the track on Spotify instead.";
+    spotifyStatus.hidden = false;
+  }, { once: true });
+  document.head.append(apiScript);
 }
 
 function transitionToChapter(chapterId) {
@@ -461,7 +598,7 @@ function openObject(objectId, button) {
   spotifyPlayer.hidden = !isMusicBox;
   objectReveal.classList.toggle("object-reveal--music-box", isMusicBox);
   objectReveal.showModal();
-  if (isMusicBox) spotifyEmbed.src = spotifyEmbedUrl;
+  if (isMusicBox) loadSpotifyPlayer();
 }
 
 function closeObjectReveal() {
@@ -498,7 +635,14 @@ objectReveal.addEventListener("cancel", () => {
 });
 
 objectReveal.addEventListener("close", () => {
-  spotifyEmbed.src = "about:blank";
+  if (spotifyController) {
+    spotifyController.pause();
+    spotifyController.destroy();
+    spotifyController = null;
+  }
+  spotifyEmbed.replaceChildren();
+  resetSpotifyPlayback();
+  spotifyStatus.hidden = true;
   spotifyPlayer.hidden = true;
   objectReveal.classList.remove("object-reveal--music-box");
 
@@ -519,6 +663,30 @@ objectReveal.addEventListener("close", () => {
     ),
   );
   returnTarget.focus({ preventScroll: true });
+});
+
+spotifyPlayToggle.addEventListener("click", () => {
+  if (!spotifyController) return;
+  if (isSpotifyPlaying) {
+    spotifyController.pause();
+  } else {
+    spotifyController.play();
+  }
+});
+
+spotifyProgress.addEventListener("input", () => {
+  const position = Number(spotifyProgress.value);
+  spotifyProgress.style.setProperty(
+    "--progress",
+    `${spotifyDuration ? (position / spotifyDuration) * 100 : 0}%`,
+  );
+  spotifyTime.textContent = `${formatPlaybackTime(position)} / ${formatPlaybackTime(spotifyDuration)}`;
+});
+
+spotifyProgress.addEventListener("change", () => {
+  if (spotifyController && spotifyDuration) {
+    spotifyController.seek(Number(spotifyProgress.value));
+  }
 });
 
 objectReveal.addEventListener("click", (event) => {
