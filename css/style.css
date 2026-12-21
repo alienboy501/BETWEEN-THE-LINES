@@ -1033,41 +1033,15 @@ h1 span {
 
 .spotify-player__controls {
   display: grid;
-  grid-template-columns: auto minmax(40px, 1fr) auto;
+  grid-template-columns: minmax(40px, 1fr) auto;
   align-items: center;
   gap: 12px;
   margin-top: 12px;
 }
 
-.spotify-player__toggle {
-  min-width: 70px;
-  min-height: 36px;
-  padding: 8px 12px;
-  border: 1px solid rgba(197, 164, 109, 0.6);
-  background: transparent;
-  color: var(--ivory);
-  cursor: pointer;
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.spotify-player__toggle:hover:not(:disabled),
-.spotify-player__toggle:focus-visible {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: var(--midnight);
-}
-
-.spotify-player__toggle:focus-visible,
 .spotify-player__progress:focus-visible {
   outline: 2px solid var(--ivory);
   outline-offset: 3px;
-}
-
-.spotify-player__toggle:disabled {
-  cursor: wait;
-  opacity: 0.6;
 }
 
 .spotify-player__progress {
@@ -2428,19 +2402,8 @@ h1 span {
   }
 
   .spotify-player__controls {
-    grid-template-columns: auto minmax(30px, 1fr);
+    grid-template-columns: minmax(30px, 1fr) auto;
     column-gap: 9px;
-    row-gap: 4px;
-  }
-
-  .spotify-player__progress {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
-
-  .spotify-player__time {
-    grid-column: 2;
-    grid-row: 1;
   }
 }
 

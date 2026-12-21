@@ -92,7 +92,6 @@ const revealMessage = document.querySelector("#reveal-message");
 const spotifyPlayer = document.querySelector("#spotify-player");
 const spotifyEmbed = document.querySelector("#spotify-embed");
 const spotifyStatus = document.querySelector("#spotify-status");
-const spotifyPlayToggle = document.querySelector("#spotify-play-toggle");
 const spotifyProgress = document.querySelector("#spotify-progress");
 const spotifyTime = document.querySelector("#spotify-time");
 const revealReturnButton = document.querySelector(".object-reveal__return");
@@ -123,7 +122,6 @@ let spotifyIframeApi = null;
 let spotifyController = null;
 let isSpotifyApiLoading = false;
 let spotifyDuration = 0;
-let isSpotifyPlaying = false;
 
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -136,7 +134,7 @@ function formatPlaybackTime(milliseconds) {
   return `${minutes}:${String(seconds).padStart(2, "0")}`;
 }
 
-function updateSpotifyPlayback({ duration, position, isPaused }) {
+function updateSpotifyPlayback({ duration, position }) {
   if (!spotifyController) return;
 
   if (Number.isFinite(duration) && duration > 0) {
@@ -162,29 +160,16 @@ function updateSpotifyPlayback({ duration, position, isPaused }) {
       ? `${formatPlaybackTime(safePosition)} of ${formatPlaybackTime(spotifyDuration)}`
       : "Playback duration unavailable",
   );
-
-  if (typeof isPaused === "boolean") {
-    isSpotifyPlaying = !isPaused;
-    spotifyPlayToggle.textContent = isSpotifyPlaying ? "Pause" : "Play";
-    spotifyPlayToggle.setAttribute(
-      "aria-label",
-      `${isSpotifyPlaying ? "Pause" : "Play"} her by JVKE`,
-    );
-  }
 }
 
 function resetSpotifyPlayback() {
   spotifyDuration = 0;
-  isSpotifyPlaying = false;
   spotifyProgress.max = "0";
   spotifyProgress.value = "0";
   spotifyProgress.disabled = true;
   spotifyProgress.style.setProperty("--progress", "0%");
   spotifyProgress.setAttribute("aria-valuetext", "Playback duration unavailable");
   spotifyTime.textContent = "--:-- / --:--";
-  spotifyPlayToggle.disabled = true;
-  spotifyPlayToggle.textContent = "Play";
-  spotifyPlayToggle.setAttribute("aria-label", "Play her by JVKE");
 }
 
 function createSpotifyController() {
@@ -216,7 +201,6 @@ function createSpotifyController() {
       );
       controller.addListener("ready", () => {
         if (spotifyController !== controller) return;
-        spotifyPlayToggle.disabled = false;
         spotifyStatus.hidden = true;
       });
       controller.addListener("playback_update", (event) => {
@@ -662,15 +646,6 @@ objectReveal.addEventListener("close", () => {
     ),
   );
   returnTarget.focus({ preventScroll: true });
-});
-
-spotifyPlayToggle.addEventListener("click", () => {
-  if (!spotifyController) return;
-  if (isSpotifyPlaying) {
-    spotifyController.pause();
-  } else {
-    spotifyController.play();
-  }
 });
 
 spotifyProgress.addEventListener("input", () => {

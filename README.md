@@ -81,7 +81,7 @@ The implemented visitor path is:
 4. **The Signature:** Continuing from the end of the letter transitions to the final message and animated SVG signature.
 5. **The Ending:** After the signature completes, the paper folds into a closing envelope, a wax seal appears, and a short final message settles into the dark atmosphere.
 
-The music box opens a native modal dialog with Spotify’s official iFrame player for “her” by JVKE. Its play/pause and seek controls use Spotify’s reported playback state, position, and duration; timing remains unavailable until Spotify provides it. Playback requires visitor input, and full-track availability depends on Spotify. A direct Spotify link provides full-track listening where available. Closing the dialog unloads the embed to stop playback; focus returns to the object that opened it.
+The music box opens a native modal dialog with Spotify’s official iFrame player for “her” by JVKE. Spotify’s own player provides play/pause; the seek bar and displayed timing use the position and duration reported by Spotify’s iFrame API, and remain unavailable until Spotify provides them. Playback requires visitor input, and full-track availability depends on Spotify. A direct Spotify link provides full-track listening where available. Closing the dialog unloads the embed to stop playback; focus returns to the object that opened it.
 
 The Unwritten Pages/journal has placeholder data in `js/content.js`, but it does not currently have a rendered scene or a navigation path. It is not part of the visitor flow.
 
